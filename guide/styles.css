@@ -540,25 +540,58 @@ section[id], div[id="puente"] { scroll-margin-top: 78px; }
   color: #DCE3EE;
 }
 
-.game-topbar { margin-bottom: 14px; }
+.game-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
 .game-kicker { display: block; font-family: var(--font-mono); font-size: 0.74rem; color: var(--signal); margin-bottom: 4px; }
-.sim-heading { margin: 0; font-family: var(--font-display); font-size: 1.12rem; color: #FFFFFF; }
+.game-progress { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: #DCE3EE; }
+.game-dots { display: flex; gap: 5px; }
+.game-dot { width: 10px; height: 10px; border-radius: 50%; background: #3A4458; }
+.game-dot.is-current { background: var(--signal); }
+.game-dot.is-ok { background: var(--pass); }
+.game-dot.is-err { background: var(--block); }
 
-.case-selector { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-.case-tab {
-  min-height: 36px;
-  padding: 6px 11px;
+.game-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.game-score {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--steel-900);
+  border: 1px solid #3E485B;
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: var(--signal);
+  white-space: nowrap;
+}
+.btn-reload-set {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 10px;
   border-radius: 4px;
   background: var(--steel-950);
-  border: 1.5px solid #414C61;
-  color: #DCE3EE;
+  border: 1.5px solid #475266;
+  color: #E2E8F0;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
 }
-.case-tab:hover { border-color: var(--signal); color: var(--signal); }
-.case-tab.is-active { background: var(--signal); border-color: var(--signal); color: var(--steel-900); }
+.btn-reload-set:hover { border-color: var(--signal); color: var(--signal); background: var(--steel-900); }
+.btn-reload-set.is-spin svg { animation: spinOnce 320ms ease; }
+@keyframes spinOnce { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 .gate-visual {
   display: flex;
@@ -596,7 +629,24 @@ section[id], div[id="puente"] { scroll-margin-top: 78px; }
   padding: 14px 16px;
   margin-bottom: 16px;
 }
-.ticket-kicker { display: block; font-size: 0.76rem; color: var(--steel-400); margin-bottom: 6px; }
+.ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.ticket-kicker { display: block; font-size: 0.76rem; color: var(--steel-400); }
+.ticket-set-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #9AA6BC;
+  background: #1A202C;
+  border: 1px solid #2E3749;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
 .ticket-sql {
   margin: 0;
   font-family: var(--font-mono);
@@ -606,6 +656,26 @@ section[id], div[id="puente"] { scroll-margin-top: 78px; }
   word-break: break-word;
 }
 .ticket-sql code { background: none; padding: 0; color: inherit; }
+
+.game-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-gate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-gate-allow { background: #0E3B2B; border-color: #10B981; color: #D1FAE5; }
+.btn-gate-allow:hover:not(:disabled) { background: #10B981; color: var(--steel-950); }
+.btn-gate-block { background: #471416; border-color: #EF4444; color: #FEE2E2; }
+.btn-gate-block:hover:not(:disabled) { background: #EF4444; color: #FFFFFF; }
+.btn-gate:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .game-feedback {
   margin-top: 14px;
@@ -617,7 +687,9 @@ section[id], div[id="puente"] { scroll-margin-top: 78px; }
 .game-feedback.is-right { border-left-color: var(--pass); }
 .game-feedback.is-wrong { border-left-color: var(--block); }
 .game-feedback strong { display: block; font-size: 0.94rem; margin-bottom: 6px; color: #FFFFFF; }
-.game-feedback p { margin: 0; font-size: 0.88rem; color: #D0D8E5; }
+.game-feedback p { margin: 0 0 12px; font-size: 0.88rem; color: #D0D8E5; }
+.fb-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fb-hint { font-size: 0.78rem; color: #9AA6BC; }
 
 /* ---- Chapter 4: Illustrated 6-Station Route Map ---- */
 .map-frame {

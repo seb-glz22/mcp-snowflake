@@ -383,40 +383,67 @@
             </div>
           </div>
 
-          <!-- Right: Exploratory Animated Customs Simulator (No grading, no score) -->
+          <!-- Right: Interactive Bridge Customs Mini-Game (20-Case Bank + Static 5-Case Set Reload) -->
           <div class="game-console">
             <div class="game-topbar">
               <div>
-                <span class="game-kicker">Simulador exploratorio · Sin examen, solo observa</span>
-                <h3 class="sim-heading">Envía 5 peticiones reales a la aduana <code>sqlglot</code></h3>
+                <span class="game-kicker">Minijuego interactivo · Banco de 20 casos reales</span>
+                <div class="game-progress">
+                  <span>Caso <strong id="game-step">1</strong> de <strong id="game-total">5</strong></span>
+                  <div class="game-dots" id="game-dots" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="game-meta-right">
+                <div class="game-score">Aciertos: <strong id="game-score-val">0</strong></div>
+                <button id="btn-reload-set" class="btn-reload-set" type="button" title="Cargar un nuevo bloque de 5 casos aleatorios del banco de 20" aria-label="Cargar nuevo set de 5 casos">
+                  <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                    <path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6M16.5 3.5v3.5h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Nuevo set</span>
+                </button>
               </div>
             </div>
 
-            <div class="case-selector" role="tablist" aria-label="Elegir consulta real para simular en la aduana">
-              <button class="case-tab is-active" type="button" role="tab" aria-selected="true" data-case="0">1. SELECT</button>
-              <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="1">2. DROP</button>
-              <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="2">3. SHOW</button>
-              <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="3">4. LIST @stage</button>
-              <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="4">5. CREATE</button>
-            </div>
-
-            <div id="gate-visual" class="gate-visual is-open" aria-hidden="true">
+            <div id="gate-visual" class="gate-visual is-ready" aria-hidden="true">
               <div class="gate-pillar"><span>PC · agy</span></div>
               <div class="gate-arm-wrap">
                 <div class="gate-arm"></div>
-                <span id="gate-label" class="gate-label">AUTORIZADA · AST: SELECT</span>
+                <span id="gate-label" class="gate-label">INSPECCIONANDO VERBO SQL</span>
               </div>
               <div class="gate-pillar"><span>Snowflake</span></div>
             </div>
 
             <div class="query-ticket">
-              <span class="ticket-kicker" id="game-context">Petición entrante</span>
+              <div class="ticket-head">
+                <span class="ticket-kicker" id="game-context">Petición entrante</span>
+                <span class="ticket-set-badge" id="game-set-badge">Bloque #1 · 5 de 20</span>
+              </div>
               <pre class="ticket-sql"><code id="game-sql"></code></pre>
             </div>
 
-            <div id="game-feedback" class="game-feedback is-right" aria-live="polite">
+            <div class="game-buttons">
+              <button id="btn-allow" class="btn-gate btn-gate-allow" type="button">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <polyline points="4,10 8.5,14.5 16,5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Dejar pasar</span>
+              </button>
+              <button id="btn-block" class="btn-gate btn-gate-block" type="button">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <line x1="5" y1="5" x2="15" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="15" y1="5" x2="5" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+                <span>Frenar en aduana</span>
+              </button>
+            </div>
+
+            <div id="game-feedback" class="game-feedback" aria-live="polite" hidden>
               <strong id="fb-title"></strong>
               <p id="fb-body"></p>
+              <div class="fb-actions">
+                <button id="btn-next-case" class="btn-signal btn-sm" type="button">Siguiente caso</button>
+                <span id="fb-replay-hint" class="fb-hint" hidden>Pulsa «Nuevo set» arriba si quieres 5 casos diferentes.</span>
+              </div>
             </div>
           </div>
         </div>
