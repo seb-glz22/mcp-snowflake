@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 548" width="1180" height="548" role="img" aria-labelledby="road-title road-desc">
+  <title id="road-title">Figura 2 — Hoja de Ruta en 6 Hitos Verificables</title>
+  <desc id="road-desc">Recorrido paso a paso en seis hitos numerados con sus scripts del toolkit y puntos de verificación para conectar Antigravity CLI con Snowflake de forma segura.</desc>
+  <defs>
+    <marker id="r-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="r-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+    <marker id="r-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+
+  <!-- Explicit Light Canvas Frame -->
+  <rect x="8" y="8" width="1164" height="532" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <text x="32" y="40" font-size="11" font-weight="700" letter-spacing="1.1" fill="#4F46E5">FIGURA 2 · RECORRIDO PRÁCTICO CON CHECKPOINTS</text>
+    <text x="32" y="66" font-size="20" font-weight="800" fill="#0F172A">De Cero a tu Primera Consulta Segura en 6 Hitos Verificables</text>
+
+    <!-- =================================================================== -->
+    <!-- ROW 1: HITOS 1 -> 2 -> 3 (y=92..268, h=176, w=336, gap=54)          -->
+    <!-- =================================================================== -->
+
+    <!-- HITO 1 (x=32..368) -->
+    <rect x="32" y="92" width="336" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <circle cx="58" cy="118" r="14" fill="#4F46E5"/>
+    <text x="58" y="123" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">1</text>
+    <text x="82" y="117" font-size="14" font-weight="800" fill="#0F172A">Preparar Herramientas</text>
+    <text x="82" y="133" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace" fill="#4F46E5">pip install -r stack/requirements.txt</text>
+    <text x="48" y="162" font-size="12" fill="#475569">Clonas el repo e instalas el puente</text>
+    <text x="48" y="180" font-size="12" fill="#475569">MCP y la librería de cifrado Python.</text>
+    <rect x="46" y="206" width="308" height="48" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="58" y="224" font-size="10.5" font-weight="800" fill="#065F46">✓ CHECKPOINT 1:</text>
+    <text x="58" y="242" font-size="11" fill="#047857">verify_env.py marca Python y módulos [OK].</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="368" y1="180" x2="418" y2="180" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#r-indigo)"/>
+
+    <!-- HITO 2 (x=422..758) -->
+    <rect x="422" y="92" width="336" height="176" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+    <circle cx="448" cy="118" r="14" fill="#059669"/>
+    <text x="448" y="123" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">2</text>
+    <text x="472" y="117" font-size="14" font-weight="800" fill="#064E3B">Fabricar tus Llaves RSA</text>
+    <text x="472" y="133" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace" fill="#059669">make_keys.py + export_pubkey_oneline.py</text>
+    <text x="438" y="162" font-size="12" fill="#475569">Creas tu candado (.pub) y tu llave</text>
+    <text x="438" y="180" font-size="12" fill="#475569">cifrada (.p8) con frase secreta oculta.</text>
+    <rect x="436" y="206" width="308" height="48" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="448" y="224" font-size="10.5" font-weight="800" fill="#065F46">✓ CHECKPOINT 2:</text>
+    <text x="448" y="242" font-size="11" fill="#047857">Existen rsa_key.p8 y .pub en ~/.snowflake/keys.</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="758" y1="180" x2="808" y2="180" stroke="#0284C7" stroke-width="2.2" marker-end="url(#r-sky)"/>
+
+    <!-- HITO 3 (x=812..1148) -->
+    <rect x="812" y="92" width="336" height="176" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+    <circle cx="838" cy="118" r="14" fill="#0284C7"/>
+    <text x="838" y="123" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">3</text>
+    <text x="862" y="117" font-size="14" font-weight="800" fill="#0C4A6E">Entregar Candado a la Nube</text>
+    <text x="862" y="133" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace" fill="#0284C7">toolkit/sql/01_create_mcp_user.sql</text>
+    <text x="828" y="162" font-size="12" fill="#475569">Creas AGY_MCP_USER en MAYÚSCULAS</text>
+    <text x="828" y="180" font-size="12" fill="#475569">con rol solo lectura y tu clave pública.</text>
+    <rect x="826" y="206" width="308" height="48" rx="8" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1"/>
+    <text x="838" y="224" font-size="10.5" font-weight="800" fill="#0C4A6E">✓ CHECKPOINT 3:</text>
+    <text x="838" y="242" font-size="11" fill="#0369A1">DESC USER muestra RSA_PUBLIC_KEY_FP.</text>
+
+    <!-- =================================================================== -->
+    <!-- ORTHOGONAL STEP BRIDGE: HITO 3 BOTTOM -> HITO 4 TOP (y=268..324)    -->
+    <!-- =================================================================== -->
+    <path d="M 980 268 L 980 288 Q 980 296 972 296 L 208 296 Q 200 296 200 304 L 200 320" fill="none" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#r-indigo)"/>
+    <rect x="502" y="286" width="176" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="590" y="300" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3730A3">CONTINÚA EN TU PC LOCAL</text>
+
+    <!-- =================================================================== -->
+    <!-- ROW 2: HITOS 4 -> 5 -> 6 (y=324..500, h=176, w=336, gap=54)         -->
+    <!-- =================================================================== -->
+
+    <!-- HITO 4 (x=32..368) -->
+    <rect x="32" y="324" width="336" height="176" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+    <circle cx="58" cy="350" r="14" fill="#D97706"/>
+    <text x="58" y="355" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">4</text>
+    <text x="82" y="349" font-size="14" font-weight="800" fill="#78350F">Fijar Reglas y Enchufe</text>
+    <text x="82" y="365" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace" fill="#B45309">readonly.yaml + mcp_config.json</text>
+    <text x="48" y="394" font-size="12" fill="#475569">Activas el modo solo lectura y declaras</text>
+    <text x="48" y="412" font-size="12" fill="#475569">el servidor MCP en agy sin contraseñas.</text>
+    <rect x="46" y="438" width="308" height="48" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+    <text x="58" y="456" font-size="10.5" font-weight="800" fill="#92400E">✓ CHECKPOINT 4:</text>
+    <text x="58" y="474" font-size="11" fill="#B45309">verify_env.py confirma STRICT_READONLY y 0 fugas.</text>
+
+    <!-- Arrow 4 -> 5 -->
+    <line x1="368" y1="412" x2="418" y2="412" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#r-indigo)"/>
+
+    <!-- HITO 5 (x=422..758) -->
+    <rect x="422" y="324" width="336" height="176" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <circle cx="448" cy="350" r="14" fill="#4F46E5"/>
+    <text x="448" y="355" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">5</text>
+    <text x="472" y="349" font-size="14" font-weight="800" fill="#1E1B4B">Arrancar con Clave en RAM</text>
+    <text x="472" y="365" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace" fill="#4338CA">.\toolkit\scripts\start_agy_mcp.ps1</text>
+    <text x="438" y="394" font-size="12" fill="#312E81">Tecleas tu passphrase de forma oculta</text>
+    <text x="438" y="412" font-size="12" fill="#312E81">y agy nace desde esa misma consola.</text>
+    <rect x="436" y="438" width="308" height="48" rx="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="448" y="456" font-size="10.5" font-weight="800" fill="#3730A3">✓ CHECKPOINT 5:</text>
+    <text x="448" y="474" font-size="11" fill="#4338CA">Aparece ENV_SET=True y snowflake-labs-mcp activo.</text>
+
+    <!-- Arrow 5 -> 6 -->
+    <line x1="758" y1="412" x2="808" y2="412" stroke="#059669" stroke-width="2.2" marker-end="url(#r-emerald)"/>
+
+    <!-- HITO 6 (x=812..1148) -->
+    <rect x="812" y="324" width="336" height="176" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <circle cx="838" cy="350" r="14" fill="#059669"/>
+    <text x="838" y="355" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">6</text>
+    <text x="862" y="349" font-size="14" font-weight="800" fill="#064E3B">Consultar y Cerrar Seguro</text>
+    <text x="862" y="365" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace" fill="#047857">02_smoke_test + close_session_mcp.ps1</text>
+    <text x="828" y="394" font-size="12" fill="#065F46">Haces tu primera consulta real a los</text>
+    <text x="828" y="412" font-size="12" fill="#065F46">datos y, al acabar, borras la RAM.</text>
+    <rect x="826" y="438" width="308" height="48" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1"/>
+    <text x="838" y="456" font-size="10.5" font-weight="800" fill="#065F46">✓ CHECKPOINT 6:</text>
+    <text x="838" y="474" font-size="11" fill="#047857">CURRENT_USER() = AGY_MCP_USER → ENV_SET=False.</text>
+
+    <!-- Footer Note -->
+    <text x="32" y="528" font-size="11" fill="#64748B">Consejo práctico: no pases al hito siguiente sin ver su Checkpoint en verde; así localizas cualquier fallo en segundos.</text>
+  </g>
+</svg>

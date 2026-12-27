@@ -143,7 +143,7 @@ Este repositorio organiza el conocimiento en **tres papers complementarios** dis
 | :--- | :--- | :--- | :--- |
 | **Paper 1 — Resumen Ejecutivo & Negocio** | Dirección, managers y perfiles de negocio: ROI, *Governed Vibe Coding*, casos multi-ecosistema y quickstart | [`README.md`](./README.md) *(este documento)* | **Publicado** |
 | **Paper 2 — Investigación Científica y Técnica (EN)** | Investigadores, arquitectos e ingeniería: marco teórico MCP, criptografía RSA/JWT, AST `sqlglot`, incidentes empíricos y análisis de Cloudflare Code Mode | [`papers/02-scientific-research-paper.md`](./papers/02-scientific-research-paper.md) | **Publicado (EN)** |
-| **Paper 3 — Guía Paso a Paso Sin Cajas Negras** | Perfiles no técnicos: explicación exhaustiva con analogías cotidianas, criterio práctico (*cuándo importa y cuándo no*) y recorrido guiado sin copiar a ciegas | [`papers/03-guia-sin-cajas-negras.md`](./papers/03-guia-sin-cajas-negras.md) | *Próxima fase* |
+| **Paper 3 — Guía Paso a Paso Sin Cajas Negras** | Perfiles no técnicos: explicación exhaustiva con analogías cotidianas, criterio práctico (*cuándo importa y cuándo no*) y recorrido guiado sin copiar a ciegas | [`papers/03-guia-sin-cajas-negras.md`](./papers/03-guia-sin-cajas-negras.md) | **Publicado** |
 
 ### Navegación rápida del repositorio
 

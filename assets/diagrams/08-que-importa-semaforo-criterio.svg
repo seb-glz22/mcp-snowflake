@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 516" width="1180" height="516" role="img" aria-labelledby="sem-title sem-desc">
+  <title id="sem-title">Figura 3 — Semáforo de Criterio Práctico: Qué Importa Muchísimo y Qué No Hace Falta Dominar</title>
+  <desc id="sem-desc">Guía visual en tres columnas separando las reglas de seguridad innegociables, los detalles operativos que evitan atascos y los detalles internos de bajo nivel que el toolkit resuelve automáticamente.</desc>
+
+  <!-- Explicit Light Canvas Frame -->
+  <rect x="8" y="8" width="1164" height="500" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <text x="32" y="40" font-size="11" font-weight="700" letter-spacing="1.1" fill="#4F46E5">FIGURA 3 · CRITERIO PRÁCTICO PARA PERFILES NO TÉCNICOS</text>
+    <text x="32" y="66" font-size="20" font-weight="800" fill="#0F172A">Dónde Poner tu Atención (y Qué Puedes Delegar Tranquilamente al Toolkit)</text>
+
+    <!-- =================================================================== -->
+    <!-- COLUMN 1: INNEGOCIABLE (Red/Crimson, x=32..388, w=356)              -->
+    <!-- =================================================================== -->
+    <rect x="32" y="92" width="356" height="394" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+    <rect x="32" y="92" width="356" height="48" rx="14" fill="#DC2626"/>
+    <rect x="32" y="126" width="356" height="14" fill="#DC2626"/>
+    <circle cx="56" cy="116" r="7" fill="#FFFFFF"/>
+    <circle cx="56" cy="116" r="3.5" fill="#DC2626"/>
+    <text x="74" y="115" font-size="13.5" font-weight="800" fill="#FFFFFF">INNEGOCIABLE · SEGURIDAD</text>
+    <text x="74" y="130" font-size="10.5" fill="#FEE2E2">Romper esto expone datos o cuentas</text>
+
+    <rect x="48" y="156" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+    <text x="62" y="177" font-size="12.5" font-weight="700" fill="#7F1D1D">1. Jamás subir rsa_key.p8 a GitHub</text>
+    <text x="62" y="196" font-size="11.5" fill="#475569">La llave privada vive solo en ~/.snowflake/keys.</text>
+    <text x="62" y="213" font-size="11.5" fill="#475569">Solo compartes plantillas sanitizadas.</text>
+
+    <rect x="48" y="238" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+    <text x="62" y="259" font-size="12.5" font-weight="700" fill="#7F1D1D">2. Passphrase únicamente en RAM</text>
+    <text x="62" y="278" font-size="11.5" fill="#475569">Nunca la escribas dentro de mcp_config.json</text>
+    <text x="62" y="295" font-size="11.5" fill="#475569">ni en un bloc de notas junto a la clave.</text>
+
+    <rect x="48" y="320" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+    <text x="62" y="341" font-size="12.5" font-weight="700" fill="#7F1D1D">3. Empezar en Solo Lectura + RBAC</text>
+    <text x="62" y="360" font-size="11.5" fill="#475569">Mantén Create: false en YAML y usa un rol</text>
+    <text x="62" y="377" font-size="11.5" fill="#475569">acotado (no admin) para explorar datos.</text>
+
+    <rect x="48" y="402" width="324" height="70" rx="9" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+    <text x="62" y="423" font-size="12.5" font-weight="700" fill="#7F1D1D">4. Cerrar sesión al terminar</text>
+    <text x="62" y="442" font-size="11.5" fill="#475569">Ejecuta close_session_mcp.ps1 para limpiar</text>
+    <text x="62" y="459" font-size="11.5" fill="#475569">la RAM y deshabilitar el servidor si no lo usas.</text>
+
+    <!-- =================================================================== -->
+    <!-- COLUMN 2: CONVIENE ENTENDER (Amber, x=412..768, w=356)              -->
+    <!-- =================================================================== -->
+    <rect x="412" y="92" width="356" height="394" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+    <rect x="412" y="92" width="356" height="48" rx="14" fill="#D97706"/>
+    <rect x="412" y="126" width="356" height="14" fill="#D97706"/>
+    <circle cx="436" cy="116" r="7" fill="#FFFFFF"/>
+    <circle cx="436" cy="116" r="3.5" fill="#D97706"/>
+    <text x="454" y="115" font-size="13.5" font-weight="800" fill="#FFFFFF">CONVIENE SABER · OPERACIÓN</text>
+    <text x="454" y="130" font-size="10.5" fill="#FEF3C7">Te ahorra el 90 % de los errores típicos</text>
+
+    <rect x="428" y="156" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/>
+    <text x="442" y="177" font-size="12.5" font-weight="700" fill="#78350F">1. Usuario técnico en MAYÚSCULAS</text>
+    <text x="442" y="196" font-size="11.5" fill="#475569">Crea AGY_MCP_USER sin comillas; minúsculas</text>
+    <text x="442" y="213" font-size="11.5" fill="#475569">provocan el error real JWT 250001.</text>
+
+    <rect x="428" y="238" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/>
+    <text x="442" y="259" font-size="12.5" font-weight="700" fill="#78350F">2. Misma ventana de PowerShell</text>
+    <text x="442" y="278" font-size="11.5" fill="#475569">La passphrase en RAM solo pasa a los</text>
+    <text x="442" y="295" font-size="11.5" fill="#475569">procesos que nacen en esa misma consola.</text>
+
+    <rect x="428" y="320" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/>
+    <text x="442" y="341" font-size="12.5" font-weight="700" fill="#78350F">3. Reiniciar MCP si editas el YAML</text>
+    <text x="442" y="360" font-size="11.5" fill="#475569">El reglamento se lee una sola vez al arrancar;</text>
+    <text x="442" y="377" font-size="11.5" fill="#475569">cualquier cambio exige reiniciar el puente.</text>
+
+    <rect x="428" y="402" width="324" height="70" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/>
+    <text x="442" y="423" font-size="12.5" font-weight="700" fill="#78350F">4. Indicar Base de Datos y Esquema</text>
+    <text x="442" y="442" font-size="11.5" fill="#475569">Al conectar arrancan vacíos (NULL); usa</text>
+    <text x="442" y="459" font-size="11.5" fill="#475569">USE DATABASE / USE SCHEMA al empezar.</text>
+
+    <!-- =================================================================== -->
+    <!-- COLUMN 3: NO TE PREOCUPES (Emerald/Slate, x=792..1148, w=356)       -->
+    <!-- =================================================================== -->
+    <rect x="792" y="92" width="356" height="394" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.6"/>
+    <rect x="792" y="92" width="356" height="48" rx="14" fill="#059669"/>
+    <rect x="792" y="126" width="356" height="14" fill="#059669"/>
+    <circle cx="816" cy="116" r="7" fill="#FFFFFF"/>
+    <circle cx="816" cy="116" r="3.5" fill="#059669"/>
+    <text x="834" y="115" font-size="13.5" font-weight="800" fill="#FFFFFF">NO HACE FALTA DOMINAR</text>
+    <text x="834" y="130" font-size="10.5" fill="#D1FAE5">El toolkit ya lo gestiona por debajo</text>
+
+    <rect x="808" y="156" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="822" y="177" font-size="12.5" font-weight="700" fill="#064E3B">1. Detalles matemáticos RSA / OIDs</text>
+    <text x="822" y="196" font-size="11.5" fill="#475569">No necesitas memorizar PBES2 ni PKCS#8;</text>
+    <text x="822" y="213" font-size="11.5" fill="#475569">make_keys.py aplica el cifrado seguro solo.</text>
+
+    <rect x="808" y="238" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="822" y="259" font-size="12.5" font-weight="700" fill="#064E3B">2. Escribir mensajes JSON-RPC</text>
+    <text x="822" y="278" font-size="11.5" fill="#475569">agy y snowflake-labs-mcp conversan en ese</text>
+    <text x="822" y="295" font-size="11.5" fill="#475569">idioma de forma invisible para ti.</text>
+
+    <rect x="808" y="320" width="324" height="72" rx="9" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="822" y="341" font-size="12.5" font-weight="700" fill="#064E3B">3. Instalar OpenSSL en Windows</text>
+    <text x="822" y="360" font-size="11.5" fill="#475569">Python + cryptography generan claves</text>
+    <text x="822" y="377" font-size="11.5" fill="#475569">100 % válidas sin utilidades externas.</text>
+
+    <rect x="808" y="402" width="324" height="70" rx="9" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="822" y="423" font-size="12.5" font-weight="700" fill="#064E3B">4. Nombres exactos de carpetas o SQL</text>
+    <text x="822" y="442" font-size="11.5" fill="#475569">Puedes nombrar tus proyectos como quieras</text>
+    <text x="822" y="459" font-size="11.5" fill="#475569">y pedir al agente que redacte el SQL por ti.</text>
+  </g>
+</svg>
