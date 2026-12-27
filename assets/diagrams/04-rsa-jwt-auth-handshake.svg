@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 516" width="1180" height="516" role="img" aria-labelledby="jwt-title jwt-desc">
+  <title id="jwt-title">Figure 2 — RSA-2048 PKCS#8 Key-Pair Lifecycle and JWT Case-Sensitivity Root Cause</title>
+  <desc id="jwt-desc">Four-stage cryptographic authentication lifecycle from PKCS#8 PBES2 key generation to Snowflake JWT verification, alongside the empirical root-cause analysis of error 250001/394300 caused by lowercase quoted usernames.</desc>
+  <defs>
+    <marker id="j-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+    <marker id="j-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="j-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+
+  <!-- Explicit Light Canvas Frame -->
+  <rect x="8" y="8" width="1164" height="500" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <text x="36" y="40" font-size="11" font-weight="700" letter-spacing="1.1" fill="#4F46E5">FIGURE 2 · CRYPTOGRAPHIC PROTOCOL &amp; EMPIRICAL INCIDENT #1</text>
+    <text x="36" y="66" font-size="20" font-weight="800" fill="#0F172A">RSA-2048 PKCS#8 Authentication Lifecycle &amp; JWT Issuer Normalization</text>
+
+    <!-- =================================================================== -->
+    <!-- BAND A: 4-STAGE CRYPTOGRAPHIC LIFECYCLE (y=88..280)                 -->
+    <!-- =================================================================== -->
+    <rect x="32" y="88" width="1116" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="52" y="102" width="388" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="246" y="118" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#065F46">A. VERIFIED SNOWFLAKE_JWT CRYPTOGRAPHIC HANDSHAKE</text>
+
+    <!-- Stage 1 (x=52..282, w=230, y=140..264) -->
+    <rect x="52" y="140" width="230" height="124" rx="10" fill="#F8FAFC" stroke="#059669" stroke-width="1.6"/>
+    <text x="66" y="162" font-size="12.5" font-weight="800" fill="#064E3B">1. Local Key Generation</text>
+    <text x="66" y="178" font-size="10" font-family="'SFMono-Regular', Consolas, monospace" fill="#047857">make_keys.py (cryptography)</text>
+    <text x="66" y="200" font-size="11" fill="#334155">• RSA-2048 (e = 65537)</text>
+    <text x="66" y="217" font-size="11" fill="#334155">• PKCS#8 PEM (RFC 5958)</text>
+    <text x="66" y="234" font-size="11" fill="#334155">• PBES2 + PBKDF2-HMAC-SHA256</text>
+    <text x="66" y="251" font-size="11" font-weight="600" fill="#059669">• AES-256-CBC (RFC 8018)</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="282" y1="202" x2="330" y2="202" stroke="#059669" stroke-width="2" marker-end="url(#j-emerald)"/>
+    <text x="306" y="192" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">SPKI</text>
+
+    <!-- Stage 2 (x=334..564, w=230, y=140..264) -->
+    <rect x="334" y="140" width="230" height="124" rx="10" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.6"/>
+    <text x="348" y="162" font-size="12.5" font-weight="800" fill="#0C4A6E">2. Public Key Binding</text>
+    <text x="348" y="178" font-size="10" font-family="'SFMono-Regular', Consolas, monospace" fill="#0369A1">01_create_mcp_user.sql</text>
+    <text x="348" y="200" font-size="11" fill="#334155">• Strip BEGIN/END PEM headers</text>
+    <text x="348" y="217" font-size="11" fill="#334155">• Bind single-line Base64 key</text>
+    <text x="348" y="234" font-size="11" fill="#334155">• Unquoted UPPERCASE user:</text>
+    <text x="348" y="251" font-size="11" font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#0284C7">  AGY_MCP_USER</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="564" y1="202" x2="612" y2="202" stroke="#4F46E5" stroke-width="2" marker-end="url(#j-indigo)"/>
+    <text x="588" y="192" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4338CA">RAM PWD</text>
+
+    <!-- Stage 3 (x=616..846, w=230, y=140..264) -->
+    <rect x="616" y="140" width="230" height="124" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="630" y="162" font-size="12.5" font-weight="800" fill="#1E1B4B">3. Ephemeral JWT Signing</text>
+    <text x="630" y="178" font-size="10" font-family="'SFMono-Regular', Consolas, monospace" fill="#4338CA">auth/keypair.py (RFC 7519)</text>
+    <text x="630" y="200" font-size="11" fill="#312E81">• Decrypt rsa_key.p8 in RAM</text>
+    <text x="630" y="217" font-size="11" fill="#312E81">• Compute SHA256(pub_der)</text>
+    <text x="630" y="234" font-size="11" fill="#312E81">• Build iss/sub + iat/exp</text>
+    <text x="630" y="251" font-size="11" font-weight="700" fill="#4F46E5">• Sign token with RS256</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <line x1="846" y1="202" x2="894" y2="202" stroke="#0284C7" stroke-width="2" marker-end="url(#j-sky)"/>
+    <text x="870" y="192" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0369A1">RS256</text>
+
+    <!-- Stage 4 (x=898..1128, w=230, y=140..264) -->
+    <rect x="898" y="140" width="230" height="124" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.6"/>
+    <text x="912" y="162" font-size="12.5" font-weight="800" fill="#0C4A6E">4. Snowflake Verification</text>
+    <text x="912" y="178" font-size="10" font-family="'SFMono-Regular', Consolas, monospace" fill="#0369A1">TLS 443 · Auth Endpoint</text>
+    <text x="912" y="200" font-size="11" fill="#0C4A6E">• Verify RS256 vs stored pubkey</text>
+    <text x="912" y="217" font-size="11" fill="#0C4A6E">• Validate iss/sub exact match</text>
+    <text x="912" y="234" font-size="11" fill="#0C4A6E">• Check UTC skew (0.52 s obs.)</text>
+    <text x="912" y="251" font-size="11" font-weight="700" fill="#059669">• Issue scoped SQL session</text>
+
+    <!-- =================================================================== -->
+    <!-- BAND B: EMPIRICAL INCIDENT #1 ROOT-CAUSE CONTRAST (y=302..488)      -->
+    <!-- =================================================================== -->
+    <rect x="32" y="302" width="1116" height="186" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <rect x="52" y="316" width="532" height="24" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+    <text x="318" y="332" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#92400E">B. EMPIRICAL FAILURE MODE · INCIDENT #1 (JWT_TOKEN_INVALID_USER_IN_ISSUER)</text>
+
+    <!-- Left Box: Failure Mode (Red) -->
+    <rect x="52" y="352" width="524" height="118" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+    <rect x="66" y="364" width="176" height="20" rx="10" fill="#DC2626"/>
+    <text x="154" y="378" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">REJECTED · ERROR 250001 / 394300</text>
+    <text x="254" y="378" font-size="11.5" font-weight="700" fill="#7F1D1D">Quoted lowercase human account</text>
+
+    <text x="66" y="405" font-size="11" fill="#7F1D1D">Snowflake catalog literal:</text>
+    <text x="220" y="405" font-size="11" font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#991B1B">CURRENT_USER() = "user_lower"</text>
+    <text x="66" y="426" font-size="11" fill="#7F1D1D">Python keypair.py emits:</text>
+    <text x="220" y="426" font-size="11" font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#991B1B">iss = &lt;ACCT&gt;.USER_LOWER.SHA256:&lt;fp&gt;</text>
+    <text x="66" y="452" font-size="11" font-weight="700" fill="#B91C1C">Result: Case mismatch rejects JWT at startup → stdio closes → tool absent in agy</text>
+
+    <!-- Right Box: Resolution (Emerald) -->
+    <rect x="604" y="352" width="524" height="118" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+    <rect x="618" y="364" width="164" height="20" rx="10" fill="#059669"/>
+    <text x="700" y="378" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">VERIFIED · HTTP 200 OK</text>
+    <text x="794" y="378" font-size="11.5" font-weight="700" fill="#064E3B">Unquoted UPPERCASE technical user</text>
+
+    <text x="618" y="405" font-size="11" fill="#065F46">Snowflake catalog literal:</text>
+    <text x="772" y="405" font-size="11" font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#047857">CURRENT_USER() = AGY_MCP_USER</text>
+    <text x="618" y="426" font-size="11" fill="#065F46">Python keypair.py emits:</text>
+    <text x="772" y="426" font-size="11" font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#047857">iss = &lt;ACCT&gt;.AGY_MCP_USER.SHA256:&lt;fp&gt;</text>
+    <text x="618" y="452" font-size="11" font-weight="700" fill="#059669">Result: Exact claim match → JWT accepted → run_snowflake_query live in agy</text>
+  </g>
+</svg>

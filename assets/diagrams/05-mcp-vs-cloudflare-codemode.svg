@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 548" width="1180" height="548" role="img" aria-labelledby="cm-title cm-desc">
+  <title id="cm-title">Figure 3 — Classical Static Tool-Exposure MCP vs. Cloudflare Code Mode</title>
+  <desc id="cm-desc">Architectural comparison contrasting classical static MCP tool-schema exposure (~1.17M tokens at 2,500+ endpoints with multi-roundtrip orchestration) against Cloudflare Code Mode (~1,000 fixed tokens using search and execute inside isolated V8 Workers).</desc>
+  <defs>
+    <marker id="c-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="c-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="c-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Explicit Light Canvas Frame -->
+  <rect x="8" y="8" width="1164" height="532" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <text x="36" y="40" font-size="11" font-weight="700" letter-spacing="1.1" fill="#4F46E5">FIGURE 3 · ARCHITECTURAL SCALING FRONTIER</text>
+    <text x="36" y="66" font-size="20" font-weight="800" fill="#0F172A">Classical Static MCP vs. Cloudflare Code Mode (Context &amp; Round-Trip Scaling)</text>
+
+    <!-- =================================================================== -->
+    <!-- LEFT PANEL: CLASSICAL STATIC MCP (x=32..574, w=542, y=88..506)      -->
+    <!-- =================================================================== -->
+    <rect x="32" y="88" width="542" height="418" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="52" y="104" width="320" height="24" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+    <text x="212" y="120" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#92400E">A. CLASSICAL STATIC MCP (UPFRONT TOOL SCHEMAS)</text>
+
+    <!-- Context Window Box (Bloated) -->
+    <rect x="52" y="144" width="502" height="122" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.4"/>
+    <text x="68" y="166" font-size="12.5" font-weight="800" fill="#7F1D1D">LLM Context Window (Saturated Before First Prompt)</text>
+    <rect x="68" y="178" width="470" height="26" rx="6" fill="#FEE2E2" stroke="#F87171" stroke-width="1"/>
+    <text x="80" y="195" font-size="10.5" font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#991B1B">Tool_1() · Tool_2() · Tool_3() · ... · Tool_2500+()</text>
+
+    <!-- Token Footprint Bar (Full Red) -->
+    <text x="68" y="226" font-size="11" font-weight="700" fill="#7F1D1D">Schema Token Overhead (2,500+ API endpoints):</text>
+    <rect x="68" y="234" width="470" height="18" rx="5" fill="#DC2626"/>
+    <text x="303" y="247" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">~1,170,000 tokens (Cloudflare API benchmark)</text>
+
+    <!-- Sequential Round-Trips Flow -->
+    <rect x="52" y="284" width="502" height="124" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="68" y="306" font-size="12" font-weight="700" fill="#0F172A">Sequential Tool-Call Orchestration (K Round-Trips)</text>
+
+    <rect x="68" y="320" width="128" height="44" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="132" y="339" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">LLM Turn 1..K</text>
+    <text x="132" y="354" text-anchor="middle" font-size="10" fill="#64748B">Resends full context</text>
+
+    <line x1="196" y1="342" x2="256" y2="342" stroke="#D97706" stroke-width="2" marker-end="url(#c-amber)"/>
+    <text x="226" y="334" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">CALL 1..K</text>
+
+    <rect x="260" y="320" width="124" height="44" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="322" y="339" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">MCP Server</text>
+    <text x="322" y="354" text-anchor="middle" font-size="10" fill="#64748B">1 call per step</text>
+
+    <line x1="384" y1="342" x2="432" y2="342" stroke="#D97706" stroke-width="2" marker-end="url(#c-amber)"/>
+
+    <rect x="436" y="320" width="102" height="44" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="487" y="339" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Target API</text>
+    <text x="487" y="354" text-anchor="middle" font-size="10" fill="#64748B">Raw payloads</text>
+
+    <text x="68" y="392" font-size="11" fill="#475569">Intermediate results re-enter context on every hop → higher latency &amp; cost.</text>
+
+    <!-- Bottom Applicability Callout (Left) -->
+    <rect x="52" y="424" width="502" height="66" rx="10" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.2"/>
+    <text x="68" y="446" font-size="11.5" font-weight="800" fill="#0C4A6E">Where Classical MCP Excels (Validated Here):</text>
+    <text x="68" y="464" font-size="11" fill="#0369A1">Bounded single-purpose servers like snowflake-labs-mcp (1 core tool:</text>
+    <text x="68" y="479" font-size="11" fill="#0369A1"><tspan font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#0284C7">run_snowflake_query</tspan>) with strict sqlglot AST guardrails.</text>
+
+    <!-- =================================================================== -->
+    <!-- RIGHT PANEL: CLOUDFLARE CODE MODE (x=606..1148, w=542, y=88..506)   -->
+    <!-- =================================================================== -->
+    <rect x="606" y="88" width="542" height="418" rx="14" fill="#EEF2FF" fill-opacity="0.45" stroke="#4F46E5" stroke-width="2"/>
+    <rect x="626" y="104" width="352" height="24" rx="12" fill="#4F46E5"/>
+    <text x="802" y="120" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">B. CLOUDFLARE CODE MODE (@cloudflare/codemode)</text>
+
+    <!-- Context Window Box (Minimal Fixed) -->
+    <rect x="626" y="144" width="502" height="122" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+    <text x="642" y="166" font-size="12.5" font-weight="800" fill="#064E3B">LLM Context Window (Fixed 2-Tool Surface)</text>
+
+    <rect x="642" y="178" width="224" height="26" rx="6" fill="#ECFDF5" stroke="#34D399" stroke-width="1.2"/>
+    <text x="754" y="195" text-anchor="middle" font-size="11" font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#065F46">1. search(query)</text>
+
+    <rect x="880" y="178" width="232" height="26" rx="6" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="996" y="195" text-anchor="middle" font-size="11" font-family="'SFMono-Regular', Consolas, monospace" font-weight="700" fill="#3730A3">2. execute(ts_code)</text>
+
+    <!-- Token Footprint Bar (~0.1% Emerald) -->
+    <text x="642" y="226" font-size="11" font-weight="700" fill="#064E3B">Schema Token Overhead (Constant O(1) across 2,500+ endpoints):</text>
+    <rect x="642" y="234" width="470" height="18" rx="5" fill="#E2E8F0"/>
+    <rect x="642" y="234" width="12" height="18" rx="4" fill="#059669"/>
+    <text x="664" y="247" font-size="10.5" font-weight="800" fill="#047857">~1,000 tokens fixed (~99.9 % reduction vs. static exposure)</text>
+
+    <!-- Sandboxed V8 Execution Flow -->
+    <rect x="626" y="284" width="502" height="124" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.4"/>
+    <text x="642" y="306" font-size="12" font-weight="700" fill="#1E1B4B">Single-Plan Sandboxed Execution (V8 Dynamic Worker Isolate)</text>
+
+    <rect x="642" y="320" width="116" height="44" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
+    <text x="700" y="339" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E1B4B">LLM Plan</text>
+    <text x="700" y="354" text-anchor="middle" font-size="10" fill="#4338CA">Emits TS/JS</text>
+
+    <line x1="758" y1="342" x2="808" y2="342" stroke="#4F46E5" stroke-width="2" marker-end="url(#c-indigo)"/>
+    <text x="783" y="334" text-anchor="middle" font-size="9" font-weight="700" fill="#3730A3">1 HOP</text>
+
+    <rect x="812" y="320" width="164" height="44" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+    <text x="894" y="339" text-anchor="middle" font-size="11.5" font-weight="800" fill="#064E3B">V8 Isolate Sandbox</text>
+    <text x="894" y="354" text-anchor="middle" font-size="9.5" fill="#047857">Loops · Zero open internet</text>
+
+    <line x1="976" y1="342" x2="1014" y2="342" stroke="#059669" stroke-width="2" marker-end="url(#c-emerald)"/>
+
+    <rect x="1018" y="320" width="94" height="44" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="1065" y="339" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Bound APIs</text>
+    <text x="1065" y="354" text-anchor="middle" font-size="9.5" fill="#475569">Final output</text>
+
+    <text x="642" y="392" font-size="11" fill="#312E81">Loops, filtering &amp; chaining execute inside isolate; only final result returns.</text>
+
+    <!-- Bottom Future Work Callout (Right) -->
+    <rect x="626" y="424" width="502" height="66" rx="10" fill="#1E1B4B"/>
+    <text x="642" y="446" font-size="11.5" font-weight="800" fill="#A5B4FC">Future Architecture (Phase 2 Federation):</text>
+    <text x="642" y="464" font-size="11" fill="#E0E7FF">Wrap multi-system MCP servers (Snowflake + AWS + ERP + CRM) behind</text>
+    <text x="642" y="479" font-size="11" fill="#C7D2FE">codeMcpServer() while preserving RSA/RBAC &amp; AST guardrails downstream.</text>
+
+    <!-- Citation Footnote -->
+    <text x="36" y="528" font-size="10.5" fill="#64748B">Benchmark reference: Carey, M. (2026, Feb 20), "Code Mode: give agents an entire API in 1,000 tokens", Cloudflare Blog; Varda &amp; Pai (2025, Sep 26).</text>
+  </g>
+</svg>
