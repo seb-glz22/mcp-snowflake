@@ -189,132 +189,86 @@
   setCryptoScenario("github");
 
   /* ------------------------------------------------------------------------
-     3. CAPÍTULO 3 — MINIJUEGO 1: ADUANA SQLGLOT (5 CASOS REALES)
+     3. CAPÍTULO 3 — SIMULADOR EXPLORATORIO DE ADUANA SQLGLOT (SIN EXAMEN)
      ------------------------------------------------------------------------ */
-  const GAME_CASES = [
+  const CUSTOMS_CASES = [
     {
-      context: "Caso 1 · Consulta analítica habitual",
+      context: "Escenario 1 · Consulta analítica habitual",
       sql: "SELECT COUNTRY_NAME, COUNT(*) AS TOTAL\nFROM CITIES\nGROUP BY 1\nLIMIT 10;",
-      expected: "allow",
+      allowed: true,
       astType: "Select",
-      why: "Es lectura pura (Select = permitido). Cruza el puente y devuelve resultados sin tocar la estructura."
+      title: "Cruza el puente · Verbo detectado: Select",
+      why: "Es lectura pura (Select está en la lista verde de readonly.yaml). Cruza el puente y devuelve resultados sin alterar ninguna tabla."
     },
     {
-      context: "Caso 2 · Borrado accidental de tabla",
+      context: "Escenario 2 · Borrado accidental de tabla",
       sql: "DROP TABLE CITIES;",
-      expected: "block",
+      allowed: false,
       astType: "Drop",
-      why: "sqlglot detecta el verbo destructivo Drop y baja la barrera en tu propio PC antes de salir a internet."
+      title: "Frenada en tu PC · Verbo detectado: Drop",
+      why: "sqlglot detecta el verbo destructivo Drop y baja la barrera localmente antes de enviar nada a Snowflake."
     },
     {
-      context: "Caso 3 · Explorar qué tablas existen",
+      context: "Escenario 3 · Explorar qué tablas existen",
       sql: "SHOW TABLES IN SCHEMA CITIES_PIPELINE;",
-      expected: "allow",
+      allowed: true,
       astType: "Show",
-      why: "Show está en la lista verde: permite descubrir tablas de forma segura en modo solo lectura."
+      title: "Cruza el puente · Verbo detectado: Show",
+      why: "Show está autorizado en modo solo lectura: te deja ver el catálogo de tablas disponibles de forma completamente segura."
     },
     {
-      context: "Caso 4 · Trampa real del taller (Incidente #2)",
+      context: "Escenario 4 · Caso real del proyecto (Incidente #2)",
       sql: "LIST @STG_S3_CITIES_SYNC;",
-      expected: "block",
+      allowed: false,
       astType: "Unknown",
-      why: "¡Ocurrió en vivo! sqlglot clasifica LIST @stage como Unknown y lo bloquea por precaución. La alternativa segura permitida es SELECT * FROM DIRECTORY(@STG_S3_CITIES_SYNC)."
+      title: "Frenada por precaución · Verbo detectado: Unknown",
+      why: "Esto ocurrió en vivo: sqlglot clasifica LIST @stage como Unknown y lo detiene por seguridad. En su lugar usamos SELECT * FROM DIRECTORY(@STG_S3_CITIES_SYNC)."
     },
     {
-      context: "Caso 5 · Crear una tabla en modo solo lectura",
+      context: "Escenario 5 · Crear una tabla en modo solo lectura",
       sql: "CREATE TABLE T_PRUEBA (ID INT, NOTA VARCHAR);",
-      expected: "block",
+      allowed: false,
       astType: "Create",
-      why: "En readonly.yaml por defecto Create está desactivado. Solo pasaría si decides activar temporalmente controlled_ddl.yaml y reiniciar el servidor."
+      title: "Frenada en tu PC · Verbo detectado: Create",
+      why: "En readonly.yaml por defecto Create está desactivado. Solo cruzaría si cambias explícitamente a controlled_ddl.yaml y reinicias el servidor."
     }
   ];
 
-  let gameIdx = 0;
-  let score = 0;
-  const results = new Array(GAME_CASES.length).fill(null);
-
-  const elStep = document.getElementById("game-step");
-  const elTotal = document.getElementById("game-total");
-  const elScore = document.getElementById("game-score-val");
-  const elDots = document.getElementById("game-dots");
   const elContext = document.getElementById("game-context");
   const elSql = document.getElementById("game-sql");
   const elGate = document.getElementById("gate-visual");
   const elGateLabel = document.getElementById("gate-label");
-  const btnAllow = document.getElementById("btn-allow");
-  const btnBlock = document.getElementById("btn-block");
   const elFeedback = document.getElementById("game-feedback");
   const elFbTitle = document.getElementById("fb-title");
   const elFbBody = document.getElementById("fb-body");
-  const btnNext = document.getElementById("btn-next-case");
 
-  elTotal.textContent = String(GAME_CASES.length);
-
-  function renderDots() {
-    elDots.innerHTML = GAME_CASES.map((_, i) => {
-      let cls = "game-dot";
-      if (results[i] === true) cls += " is-ok";
-      else if (results[i] === false) cls += " is-err";
-      else if (i === gameIdx) cls += " is-current";
-      return `<span class="${cls}"></span>`;
-    }).join("");
-  }
-
-  function loadCase(idx) {
-    const c = GAME_CASES[idx];
-    elStep.textContent = String(idx + 1);
+  function showCustomsCase(idx) {
+    const c = CUSTOMS_CASES[idx];
+    if (!c) return;
+    document.querySelectorAll(".case-tab").forEach((btn) => {
+      const active = Number(btn.dataset.case) === idx;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
     elContext.textContent = c.context;
     elSql.textContent = c.sql;
-    elGate.className = "gate-visual is-ready";
-    elGateLabel.textContent = "INSPECCIONANDO VERBO SQL";
-    btnAllow.disabled = false;
-    btnBlock.disabled = false;
-    elFeedback.hidden = true;
-    renderDots();
-  }
-
-  function answerCase(choice) {
-    const c = GAME_CASES[gameIdx];
-    const correct = choice === c.expected;
-    results[gameIdx] = correct;
-    if (correct) score += 1;
-    elScore.textContent = String(score);
-    btnAllow.disabled = true;
-    btnBlock.disabled = true;
-
-    if (c.expected === "allow") {
+    if (c.allowed) {
       elGate.className = "gate-visual is-open";
       elGateLabel.textContent = `AUTORIZADA · AST: ${c.astType.toUpperCase()}`;
+      elFeedback.className = "game-feedback is-right";
     } else {
       elGate.className = "gate-visual is-blocked";
       elGateLabel.textContent = `FRENADA EN TU PC · AST: ${c.astType.toUpperCase()}`;
+      elFeedback.className = "game-feedback is-wrong";
     }
-
-    elFeedback.hidden = false;
-    elFeedback.className = "game-feedback " + (correct ? "is-right" : "is-wrong");
-    elFbTitle.textContent = correct
-      ? `Correcto · Verbo detectado: ${c.astType}`
-      : `Casi · sqlglot lo clasifica como ${c.astType} (${c.expected === "allow" ? "permitida" : "bloqueada"})`;
+    elFbTitle.textContent = c.title;
     elFbBody.textContent = c.why;
-    btnNext.textContent = gameIdx < GAME_CASES.length - 1 ? "Siguiente caso" : `Repetir (${score}/${GAME_CASES.length} aciertos)`;
-    renderDots();
   }
 
-  btnAllow.addEventListener("click", () => answerCase("allow"));
-  btnBlock.addEventListener("click", () => answerCase("block"));
-  btnNext.addEventListener("click", () => {
-    if (gameIdx < GAME_CASES.length - 1) {
-      gameIdx += 1;
-      loadCase(gameIdx);
-    } else {
-      gameIdx = 0;
-      score = 0;
-      results.fill(null);
-      elScore.textContent = "0";
-      loadCase(0);
-    }
+  document.querySelectorAll(".case-tab").forEach((btn) => {
+    btn.addEventListener("click", () => showCustomsCase(Number(btn.dataset.case)));
   });
-  loadCase(0);
+  showCustomsCase(0);
 
   /* ------------------------------------------------------------------------
      4. CAPÍTULO 5 — EXPERIMENTO VISUAL DEL EMBUDO DE 3 FILTROS (CITIES)

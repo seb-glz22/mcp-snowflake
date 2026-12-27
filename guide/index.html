@@ -60,7 +60,7 @@
               <strong>MCP (Model Context Protocol)</strong> hace exactamente eso para la inteligencia artificial: es un puente abierto entre tu asistente local (<code>agy</code>) y tus datos reales en <strong>Snowflake</strong>, con controles de seguridad que cualquier equipo de TI aprueba.
             </p>
             <p class="hero-sub">
-              Esta guía resume las ideas esenciales de forma visual. Donde quieras comandos exactos, tablas completas o primeros auxilios, encontrarás enlaces directos a la
+              Úsala como <strong>acompañamiento visual</strong> — <em>antes</em> para entender el mapa general, <em>durante</em> para visualizar cada pieza, o <em>después</em> como repaso rápido — con enlaces directos a la
               <a class="hero-inline-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md" target="_blank" rel="noopener">Documentación Zero-Black-Box</a>.
             </p>
           </div>
@@ -383,24 +383,28 @@
             </div>
           </div>
 
-          <!-- Right: Earned Mini-Game #1 (Streamlined 5 sharp real cases) -->
+          <!-- Right: Exploratory Animated Customs Simulator (No grading, no score) -->
           <div class="game-console">
             <div class="game-topbar">
               <div>
-                <span class="game-kicker">Minijuego · Pon a prueba tu criterio</span>
-                <div class="game-progress">
-                  <span>Caso <strong id="game-step">1</strong> de <strong id="game-total">5</strong></span>
-                  <div class="game-dots" id="game-dots" aria-hidden="true"></div>
-                </div>
+                <span class="game-kicker">Simulador exploratorio · Sin examen, solo observa</span>
+                <h3 class="sim-heading">Envía 5 peticiones reales a la aduana <code>sqlglot</code></h3>
               </div>
-              <div class="game-score">Aciertos: <strong id="game-score-val">0</strong></div>
             </div>
 
-            <div id="gate-visual" class="gate-visual is-ready" aria-hidden="true">
+            <div class="case-selector" role="tablist" aria-label="Elegir consulta real para simular en la aduana">
+              <button class="case-tab is-active" type="button" role="tab" aria-selected="true" data-case="0">1. SELECT</button>
+              <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="1">2. DROP</button>
+              <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="2">3. SHOW</button>
+              <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="3">4. LIST @stage</button>
+              <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="4">5. CREATE</button>
+            </div>
+
+            <div id="gate-visual" class="gate-visual is-open" aria-hidden="true">
               <div class="gate-pillar"><span>PC · agy</span></div>
               <div class="gate-arm-wrap">
                 <div class="gate-arm"></div>
-                <span id="gate-label" class="gate-label">INSPECCIONANDO VERBO SQL</span>
+                <span id="gate-label" class="gate-label">AUTORIZADA · AST: SELECT</span>
               </div>
               <div class="gate-pillar"><span>Snowflake</span></div>
             </div>
@@ -410,26 +414,9 @@
               <pre class="ticket-sql"><code id="game-sql"></code></pre>
             </div>
 
-            <div class="game-buttons">
-              <button id="btn-allow" class="btn-gate btn-gate-allow" type="button">
-                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                  <polyline points="4,10 8.5,14.5 16,5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>Dejar pasar</span>
-              </button>
-              <button id="btn-block" class="btn-gate btn-gate-block" type="button">
-                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                  <line x1="5" y1="5" x2="15" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                  <line x1="15" y1="5" x2="5" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                </svg>
-                <span>Frenar en aduana</span>
-              </button>
-            </div>
-
-            <div id="game-feedback" class="game-feedback" aria-live="polite" hidden>
+            <div id="game-feedback" class="game-feedback is-right" aria-live="polite">
               <strong id="fb-title"></strong>
               <p id="fb-body"></p>
-              <button id="btn-next-case" class="btn-signal btn-sm" type="button">Siguiente caso</button>
             </div>
           </div>
         </div>
