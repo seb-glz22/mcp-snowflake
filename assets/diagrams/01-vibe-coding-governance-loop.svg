@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 544" width="1160" height="544" role="img" aria-labelledby="vibe-title vibe-desc">
+  <title id="vibe-title">Del Cuello de Botella Técnico al Governed Vibe Coding con MCP</title>
+  <desc id="vibe-desc">Comparativa en dos carriles entre el flujo tradicional dependiente del backlog de TI y el flujo gobernado con Antigravity CLI, puente MCP seguro y sandbox Snowflake.</desc>
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+
+  <!-- Explicit Light Canvas Frame (GitHub Light & Dark Safe) -->
+  <rect x="8" y="8" width="1144" height="528" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Diagram Header -->
+    <text x="36" y="42" font-size="11" font-weight="700" letter-spacing="1.1" fill="#4F46E5">CAMBIO DE MODELO OPERATIVO</text>
+    <text x="36" y="70" font-size="21" font-weight="800" fill="#0F172A">Del Cuello de Botella al Prototipado Gobernado (Governed Vibe Coding)</text>
+
+    <!-- =================================================================== -->
+    <!-- LANE 1: TRADITIONAL FLOW                                            -->
+    <!-- =================================================================== -->
+    <rect x="32" y="92" width="1096" height="184" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Lane 1 Pill -->
+    <rect x="52" y="108" width="312" height="24" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+    <circle cx="66" cy="120" r="4" fill="#DC2626"/>
+    <text x="78" y="124" font-size="11" font-weight="700" letter-spacing="0.6" fill="#991B1B">ANTES · DEPENDENCIA TOTAL DEL BACKLOG TI</text>
+
+    <!-- Lane 1 Card 1 (x=52..276) -->
+    <rect x="52" y="148" width="224" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="66" y="162" width="28" height="28" rx="8" fill="#E2E8F0"/>
+    <!-- Lightbulb Icon -->
+    <g transform="translate(71, 167)" stroke="#334155" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 2 A6 6 0 0 0 5 12.5 V14.5 H13 V12.5 A6 6 0 0 0 9 2 Z"/>
+      <line x1="6.5" y1="17" x2="11.5" y2="17"/>
+    </g>
+    <text x="104" y="176" font-size="13.5" font-weight="700" fill="#0F172A">1. Idea en Negocio</text>
+    <text x="104" y="191" font-size="11" fill="#64748B">Vertical empresarial</text>
+    <text x="66" y="218" font-size="12" fill="#475569">Detecta oportunidad real con</text>
+    <text x="66" y="236" font-size="12" fill="#475569">visión global, pero sin sandbox.</text>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="276" y1="202" x2="326" y2="202" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-muted)"/>
+    <text x="301" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">TICKET</text>
+
+    <!-- Lane 1 Card 2 (x=328..552) -->
+    <rect x="328" y="148" width="224" height="108" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+    <rect x="342" y="162" width="28" height="28" rx="8" fill="#FEF3C7"/>
+    <!-- Clock Icon -->
+    <g transform="translate(347, 167)" stroke="#B45309" stroke-width="1.7" fill="none" stroke-linecap="round">
+      <circle cx="9" cy="9" r="7"/>
+      <path d="M9 5 V9 L12 11"/>
+    </g>
+    <text x="380" y="176" font-size="13.5" font-weight="700" fill="#0F172A">2. Cola de Backlog</text>
+    <text x="380" y="191" font-size="11" fill="#B45309">Semanas de espera</text>
+    <text x="342" y="218" font-size="12" fill="#475569">Compite por capacidad con</text>
+    <text x="342" y="236" font-size="12" fill="#475569">mantenimiento e incidencias.</text>
+
+    <!-- Connector 2 -> 3 -->
+    <line x1="552" y1="202" x2="602" y2="202" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-muted)"/>
+    <text x="577" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">FILTRO</text>
+
+    <!-- Lane 1 Card 3 (x=604..828) -->
+    <rect x="604" y="148" width="224" height="108" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="618" y="162" width="28" height="28" rx="8" fill="#E2E8F0"/>
+    <!-- Filter Icon -->
+    <g transform="translate(623, 167)" stroke="#334155" stroke-width="1.7" fill="none" stroke-linejoin="round">
+      <polygon points="2,3 16,3 11,9.5 11,15.5 7,14 7,9.5"/>
+    </g>
+    <text x="656" y="176" font-size="13.5" font-weight="700" fill="#0F172A">3. Revisión 100 % TI</text>
+    <text x="656" y="191" font-size="11" fill="#64748B">Sesgo técnico</text>
+    <text x="618" y="218" font-size="12" fill="#475569">Criterio técnico sólido, pero sin</text>
+    <text x="618" y="236" font-size="12" fill="#475569">perspectiva transversal de negocio.</text>
+
+    <!-- Connector 3 -> 4 -->
+    <line x1="828" y1="202" x2="878" y2="202" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr-muted)"/>
+    <text x="853" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">COSTO</text>
+
+    <!-- Lane 1 Card 4 (x=880..1104) -->
+    <rect x="880" y="148" width="224" height="108" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+    <rect x="894" y="162" width="28" height="28" rx="8" fill="#FEE2E2"/>
+    <!-- X-circle Icon -->
+    <g transform="translate(899, 167)" stroke="#B91C1C" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <circle cx="9" cy="9" r="7"/>
+      <line x1="6.5" y1="6.5" x2="11.5" y2="11.5"/>
+      <line x1="11.5" y1="6.5" x2="6.5" y2="11.5"/>
+    </g>
+    <text x="932" y="176" font-size="13.5" font-weight="700" fill="#7F1D1D">4. Valor Diluido</text>
+    <text x="932" y="191" font-size="11" fill="#B91C1C">Innovación frenada</text>
+    <text x="894" y="218" font-size="12" fill="#7F1D1D">Prototipo tardío o descartado</text>
+    <text x="894" y="236" font-size="12" fill="#7F1D1D">antes de tocar un dato real.</text>
+
+    <!-- =================================================================== -->
+    <!-- LANE 2: GOVERNED VIBE CODING FLOW                                   -->
+    <!-- =================================================================== -->
+    <rect x="32" y="294" width="1096" height="224" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+
+    <!-- Lane 2 Pill -->
+    <rect x="52" y="310" width="348" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <circle cx="66" cy="322" r="4" fill="#059669"/>
+    <text x="78" y="326" font-size="11" font-weight="700" letter-spacing="0.6" fill="#065F46">DESPUÉS · GOVERNED VIBE CODING CON AGY + MCP</text>
+
+    <!-- Lane 2 Card 1 — FOCAL #1 (Indigo) -->
+    <rect x="52" y="348" width="224" height="118" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <rect x="66" y="362" width="28" height="28" rx="8" fill="#4F46E5"/>
+    <!-- User/Spark Icon -->
+    <g transform="translate(71, 367)" stroke="#FFFFFF" stroke-width="1.7" fill="none" stroke-linecap="round">
+      <circle cx="9" cy="6" r="3.2"/>
+      <path d="M3.5 16 C4 12.5 6.2 11 9 11 C11.8 11 14 12.5 14.5 16"/>
+    </g>
+    <text x="104" y="376" font-size="13.5" font-weight="800" fill="#1E1B4B">1. Negocio + agy</text>
+    <text x="104" y="391" font-size="11" font-weight="600" fill="#4338CA">Prototipado autónomo</text>
+    <text x="66" y="418" font-size="12" fill="#312E81">Explora hipótesis en lenguaje</text>
+    <text x="66" y="435" font-size="12" fill="#312E81">natural usando skills guiadas</text>
+    <text x="66" y="452" font-size="11" font-weight="600" fill="#4F46E5">Iteración en minutos</text>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="276" y1="407" x2="326" y2="407" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+    <text x="301" y="397" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338CA">STDIO</text>
+
+    <!-- Lane 2 Card 2 — FOCAL #2 (Emerald Security) -->
+    <rect x="328" y="348" width="224" height="118" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <rect x="342" y="362" width="28" height="28" rx="8" fill="#059669"/>
+    <!-- Shield Lock Icon -->
+    <g transform="translate(347, 366)" stroke="#FFFFFF" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M9 1.5 L16 4.5 V9.5 C16 14 13 17.5 9 19 C5 17.5 2 14 2 9.5 V4.5 Z"/>
+      <path d="M6.2 10 L8.2 12 L12.2 8"/>
+    </g>
+    <text x="380" y="376" font-size="13.5" font-weight="800" fill="#064E3B">2. Puente MCP</text>
+    <text x="380" y="391" font-size="11" font-weight="600" fill="#047857">Guardrails verificados</text>
+    <text x="342" y="418" font-size="12" fill="#065F46">RSA-2048 PKCS#8 + RAM-only.</text>
+    <text x="342" y="435" font-size="12" fill="#065F46">AST sqlglot bloquea escrituras</text>
+    <text x="342" y="452" font-size="11" font-weight="600" fill="#059669">Solo lectura por defecto</text>
+
+    <!-- Connector 2 -> 3 -->
+    <line x1="552" y1="407" x2="602" y2="407" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+    <text x="577" y="397" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">JWT/TLS</text>
+
+    <!-- Lane 2 Card 3 (Snowflake Sandbox) -->
+    <rect x="604" y="348" width="224" height="118" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+    <rect x="618" y="362" width="28" height="28" rx="8" fill="#0284C7"/>
+    <!-- Database/Snowflake Icon -->
+    <g transform="translate(623, 367)" stroke="#FFFFFF" stroke-width="1.7" fill="none">
+      <ellipse cx="9" cy="4.5" rx="6.5" ry="2.5"/>
+      <path d="M2.5 4.5 V13.5 C2.5 14.9 5.4 16 9 16 C12.6 16 15.5 14.9 15.5 13.5 V4.5"/>
+      <path d="M2.5 9 C2.5 10.4 5.4 11.5 9 11.5 C12.6 11.5 15.5 10.4 15.5 9"/>
+    </g>
+    <text x="656" y="376" font-size="13.5" font-weight="700" fill="#0C4A6E">3. Sandbox Real</text>
+    <text x="656" y="391" font-size="11" font-weight="600" fill="#0369A1">Snowflake RBAC</text>
+    <text x="618" y="418" font-size="12" fill="#0C4A6E">Datos gobernados en esquema</text>
+    <text x="618" y="435" font-size="12" fill="#0C4A6E">acotado, con auditoría nativa</text>
+    <text x="618" y="452" font-size="11" font-weight="600" fill="#0284C7">Cero riesgo en producción</text>
+
+    <!-- Connector 3 -> 4 -->
+    <line x1="828" y1="407" x2="878" y2="407" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+    <text x="853" y="397" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369A1">PRUEBA</text>
+
+    <!-- Lane 2 Card 4 (Production Handover) -->
+    <rect x="880" y="348" width="224" height="118" rx="10" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+    <rect x="894" y="362" width="28" height="28" rx="8" fill="#0F172A"/>
+    <!-- Check/Launch Icon -->
+    <g transform="translate(899, 367)" stroke="#34D399" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3,9.5 7.5,14 15.5,4.5"/>
+    </g>
+    <text x="932" y="376" font-size="13.5" font-weight="700" fill="#0F172A">4. Paso a Producción</text>
+    <text x="932" y="391" font-size="11" font-weight="600" fill="#059669">Alineación Negocio + TI</text>
+    <text x="894" y="418" font-size="12" fill="#334155">TI recibe evidencia funcional,</text>
+    <text x="894" y="435" font-size="12" fill="#334155">SQL probado y ROI medible</text>
+    <text x="894" y="452" font-size="11" font-weight="600" fill="#0F172A">Menos sesgo, más velocidad</text>
+
+    <!-- Bottom Executive Takeaway Strip -->
+    <rect x="52" y="478" width="1052" height="28" rx="8" fill="#F1F5F9"/>
+    <text x="578" y="496" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Clave directiva: Negocio prototipa con contexto global en sandbox seguro · TI conserva el 100 % del gobierno sobre producción y costes.</text>
+  </g>
+</svg>

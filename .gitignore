@@ -1,0 +1,39 @@
+# =============================================================================
+# Security & Secrets — NEVER commit keys, credentials, or local MCP configs
+# =============================================================================
+*.p8
+*.pem
+*.key
+*.pub
+*.pfx
+*.p12
+.env
+.env.*
+*secret*
+*credentials*
+mcp_config.json
+!toolkit/configs/mcp_config.example.json
+
+# =============================================================================
+# Private Reference Sources & Authoring Workspace (Local-only, not pushed)
+# =============================================================================
+_sources/
+_authoring/
+
+# =============================================================================
+# Python / Node / OS / Editor Artifacts
+# =============================================================================
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+.vscode/
+!.vscode/extensions.json

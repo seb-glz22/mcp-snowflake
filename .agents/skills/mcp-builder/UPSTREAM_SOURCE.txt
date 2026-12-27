@@ -1,0 +1,4 @@
+Repository: https://github.com/anthropics/skills
+Branch: main
+Path: skills/mcp-builder
+RootLicenseFile: See repository

@@ -1,0 +1,4 @@
+Repository: https://github.com/Snowflake-Labs/coco-skills
+Branch: main
+Path: skills/rbac
+RootLicenseFile: See repository

@@ -1,0 +1,29 @@
+# Diagramas Vectoriales UX (`assets/diagrams/`)
+
+Todos los diagramas de esta serie de papers se construyen como **archivos `.svg` vectoriales autocontenidos** (nunca como bloques Mermaid ni código sin renderizar), garantizando visualización nativa, nítida e idéntica tanto en **GitHub.com** como en **GitHub Pages (Jekyll)**, móviles y exportaciones.
+
+## Estándar técnico obligatorio para compatibilidad GitHub / GitHub Pages
+
+1. **SVG 1.1 puro y sanitizado:**
+   - Sin `<script>`, sin `<foreignObject>`, sin `@import` externos ni fuentes remotas (el sanitizador de imágenes de GitHub los bloquea).
+   - Uso exclusivo de primitivas vectoriales (`<rect>`, `<path>`, `<circle>`, `<line>`, `<polygon>`, `<text>`, `<tspan>`, `<defs>`, `<clipPath>`) e iconos vectoriales embebidos.
+2. **Legibilidad garantizada en Light Mode y Dark Mode:**
+   - Cada SVG incluye un lienzo/marco explícito de alto contraste para evitar texto ilegible cuando un lector usa GitHub en modo oscuro.
+3. **Incrustación Markdown estándar:**
+   - Desde `README.md`: `![Descripción](./assets/diagrams/nombre-diagrama.svg)`
+   - Desde `papers/*.md`: `![Descripción](../assets/diagrams/nombre-diagrama.svg)`
+4. **Verificación visual obligatoria antes de cada commit:**
+   - Validación XML, auditoría de etiquetas prohibidas por GitHub y renderizado headless con Playwright (Light `#FFFFFF` y Dark `#0D1117`).
+
+## Inventario de diagramas
+
+| ID | Archivo | Paper | Estado | Propósito |
+| :--- | :--- | :--- | :--- | :--- |
+| D0 | [`00-hero-banner.svg`](./00-hero-banner.svg) | Paper 1 (Ejecutivo) | **Verificado (Light + Dark)** | Cabecera visual ejecutiva del repositorio (`agy` ↔ `MCP` ↔ `Snowflake`) |
+| D1 | [`01-vibe-coding-governance-loop.svg`](./01-vibe-coding-governance-loop.svg) | Paper 1 (Ejecutivo) | **Verificado (Light + Dark)** | Comparativa de flujo tradicional frente a *Governed Vibe Coding* con sandbox MCP |
+| D2 | [`02-business-mcp-ecosystem.svg`](./02-business-mcp-ecosystem.svg) | Paper 1 (Ejecutivo) | **Verificado (Light + Dark)** | Ecosistema multi-plataforma: `agy` + MCP hacia Snowflake (validado), AWS, Odoo, M365, ERPs y CRMs |
+| D3 | `03-mcp-architecture-security.svg` | Paper 2 (Científico) | *Pendiente* | Arquitectura técnica completa: PowerShell RAM-only → `agy` (`stdio`/JSON-RPC 2.0) → `snowflake-labs-mcp` (`sqlglot`) → `SNOWFLAKE_JWT` → Snowflake |
+| D4 | `04-rsa-jwt-auth-handshake.svg` | Paper 2 (Científico) | *Pendiente* | Secuencia criptográfica RSA-2048 PKCS#8 (PBES2/AES-256-CBC) + JWT claim validation |
+| D5 | `05-mcp-vs-cloudflare-codemode.svg` | Paper 2 (Científico) | *Pendiente* | Comparativa arquitectónica: MCP clásico (*tool bloat*) vs. Cloudflare Code Mode (`search()` + `execute()` en V8 isolates) |
+| D6 | `06-analogia-puente-mcp.svg` | Paper 3 (Sin Cajas Negras) | *Pendiente* | Mapa visual por analogías: traductor universal, caja fuerte de doble llave y reglamento de solo lectura |
+| D7 | `07-guia-paso-a-paso-roadmap.svg` | Paper 3 (Sin Cajas Negras) | *Pendiente* | Hoja de ruta visual en 6 pasos desde cero hasta la primera consulta segura |

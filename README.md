@@ -1,0 +1,153 @@
+![MCP + Snowflake + Antigravity CLI — Governed Vibe Coding sobre Datos Empresariales](./assets/diagrams/00-hero-banner.svg)
+
+<p align="center">
+  <strong>Paper 1 de 3 · Resumen Ejecutivo y Tesis de Negocio</strong><br/>
+  <a href="#la-oportunidad-por-qué-las-mejores-ideas-de-negocio-se-estancan">Tesis de Negocio</a> ·
+  <a href="#ecosistema-multi-herramienta-qué-desbloquea-mcp-en-cada-vertical">Casos de Uso</a> ·
+  <a href="#evidencia-real-caso-práctico-validado-en-snowflake">Caso Probado</a> ·
+  <a href="#replicación-en-5-pasos-en-cualquier-pc">Replicar en 5 Pasos</a> ·
+  <a href="#conclusión-y-horizonte-cloudflare-code-mode">Cloudflare Code Mode</a> ·
+  <a href="#serie-completa-de-papers-y-recursos-del-repositorio">Trilogía</a>
+</p>
+
+---
+
+> [!IMPORTANT]
+> **Resumen Ejecutivo (TL;DR):** Las áreas de negocio conocen mejor que nadie dónde se pierde margen, qué procesos frenan al cliente y qué hipótesis merecen validarse hoy; sin embargo, carecen de un entorno seguro para prototipar con datos reales y dependen al 100 % de un backlog técnico saturado. Este repositorio demuestra y entrega una **arquitectura abierta, replicable y gobernada** que conecta **Antigravity CLI (`agy`)** con **Snowflake** mediante **Model Context Protocol (MCP)**, cifrado **RSA-2048 PKCS#8**, passphrase solo en **RAM** y reglas de **solo lectura por defecto (`sqlglot`)**. El resultado: **Governed Vibe Coding** — negocio prototipa en minutos sobre un sandbox real y TI conserva el 100 % del control sobre producción, seguridad y costes.
+
+---
+
+## La oportunidad: por qué las mejores ideas de negocio se estancan
+
+En la mayoría de las organizaciones, la innovación operativa tropieza con una asimetría estructural:
+
+- **Quien tiene la visión global del negocio** (dirección, managers de vertical, finanzas, operaciones, comercial) detecta oportunidades transversales de alto impacto, pero **no dispone de un sandbox seguro** para explorar datos vivos ni validar un prototipo funcional por sí mismo.
+- **Quien controla el acceso técnico** (ingeniería de datos, TI, arquitectura) opera bajo presión legítima de estabilidad, deuda técnica y seguridad. Su revisión —aunque técnicamente rigurosa— introduce de forma natural un **sesgo de prioridad técnica** que rara vez refleja la urgencia ni el contexto completo del negocio.
+
+El coste invisible no es solo el tiempo en cola: son las hipótesis que **mueren en una diapositiva** antes de tocar un dato real y las horas de ingeniería invertidas en construir requerimientos mal entendidos.
+
+![Del Cuello de Botella al Prototipado Gobernado (Governed Vibe Coding)](./assets/diagrams/01-vibe-coding-governance-loop.svg)
+
+### Qué cambia el *Governed Vibe Coding* con MCP
+
+| Dimensión | Modelo tradicional (dependencia 100 % TI) | *Governed Vibe Coding* (`agy` + MCP + Sandbox) |
+| :--- | :--- | :--- |
+| **Tiempo hasta primera validación** | Semanas entre ticket, priorización y sprint | **Minutos** sobre datos reales en esquema sandbox |
+| **Quién lidera la exploración** | Traducción indirecta desde requerimientos en papel | **Perfil de negocio** con visión global y agente guiado por skills |
+| **Calidad de la conversación con TI** | Discusión abstracta sobre supuestos y presentaciones | Revisión sobre **evidencia real, SQL probado y ROI medible** |
+| **Superficie de riesgo** | Baja por parálisis (o alta con *shadow IT* en Excels) | **Controlada por diseño:** RSA PKCS#8, RAM-only, solo lectura AST + RBAC |
+| **Gobierno de producción y costes** | Exclusivo de TI | **Sigue siendo 100 % de TI** (el sandbox no toca producción) |
+
+> [!TIP]
+> **Gobernar no es bloquear; es pavimentar un carril seguro.** Cuando negocio prototipa dentro de un sandbox de solo lectura con auditoría nativa por usuario técnico, desaparece el incentivo del *shadow IT* (descargas manuales de CSV sin control) y TI dedica su talento a industrializar soluciones ya validadas.
+
+---
+
+## Ecosistema multi-herramienta: qué desbloquea MCP en cada vertical
+
+El valor estratégico del **Model Context Protocol (MCP)** es que actúa como un **estándar abierto único** entre cualquier cliente agéntico local (`agy`, Claude Code, Codex, IDEs) y los sistemas corporativos. Configurar un cliente una vez abre la puerta a conectar múltiples plataformas bajo la misma disciplina de mínimo privilegio:
+
+![Un Estándar Abierto (MCP), Todo el Ecosistema Empresarial](./assets/diagrams/02-business-mcp-ecosystem.svg)
+
+### Oportunidades concretas por vertical empresarial
+
+| Sistema conectado vía MCP | Vertical beneficiada | Prototipo de negocio alcanzable en minutos (en modo solo lectura / sandbox) |
+| :--- | :--- | :--- |
+| **Snowflake** *(Validado en este repo)* | Dirección, Datos, Operaciones | Validar calidad de datos, detectar duplicados/anomalías, construir vistas analíticas y alertas automatizadas sin re-escanear ficheros masivos en S3 |
+| **AWS** *(S3, Athena, Cost Explorer)* | FinOps, Tecnología, Operaciones | Auditar picos de coste por proyecto, verificar capas de datos en S3 y diagnosticar permisos IAM sin acceder a consola ni SSH |
+| **Odoo** | Operaciones, Compras, Finanzas | Cruzar roturas de stock, pedidos pendientes y márgenes reales por SKU para simular decisiones de reposición |
+| **Microsoft 365** *(SharePoint, Excel, Teams)* | Dirección, RRHH, Legal, PMO | Sintetizar políticas dispersas, contrastar KPIs de hojas ejecutivas con el data warehouse y generar borradores de seguimiento |
+| **ERPs** *(SAP, Microsoft Dynamics)* | Finanzas, Supply Chain | Conciliar desviaciones entre facturas, órdenes de compra y entregas para acelerar cierres mensuales |
+| **CRMs** *(Salesforce, HubSpot)* | Comercial, Marketing, Customer Success | Identificar cuentas con riesgo temprano de *churn* cruzando actividad comercial con uso real del producto |
+
+---
+
+## Evidencia real: caso práctico validado en Snowflake
+
+Este repositorio no parte de un concepto teórico: documenta y empaqueta una **integración real verificada de principio a fin** entre **Antigravity CLI (`agy`)** en Windows y **Snowflake Cloud** mediante `snowflake-labs-mcp`.
+
+| Pilar validado | Implementación verificada | Beneficio tangible para negocio y seguridad |
+| :--- | :--- | :--- |
+| **Autenticación sin contraseñas** | Par de claves **RSA-2048 PKCS#8 cifrado** (PBES2 / AES-256-CBC) + `SNOWFLAKE_JWT` | Elimina contraseñas estáticas y tokens permanentes en disco |
+| **Cero secretos en archivos** | Passphrase inyectada solo en RAM (`$env:SNOWFLAKE_PRIVATE_KEY_FILE_PWD`) | Si el repositorio se comparte en GitHub, no existe nada sensible que filtrar |
+| **Doble barrera de permisos** | Middleware AST **`sqlglot`** (solo lectura por defecto) + **RBAC** en Snowflake | Impide `DROP`, `DELETE`, `UPDATE` o `ALTER` accidentales incluso ante un prompt impreciso |
+| **Caso de datos real verificado** | Pipeline *Cities* (**148.071 filas**, 192 países) con integración **Snowflake ↔ S3** | Validación de contrato por metadatos (**0 bytes escaneados en S3**), doble huella **SHA-256** (física + lógica) y alertas nativas por correo |
+| **Cierre seguro y control FinOps** | Script de limpieza de RAM + deshabilitación de servidor/usuario + tasks en `SUSPENDED` | Cero consumo ocioso de créditos al finalizar cada sesión |
+
+---
+
+## Replicación en 5 pasos (en cualquier PC)
+
+Todo el software, scripts sanitizados y plantillas viven en [`stack/`](./stack/STACK.md) y [`toolkit/`](./toolkit/README.md). Además, si abres este repositorio con **`agy`** (o cualquier agente compatible con `.agents/skills/`), el agente descubrirá automáticamente **9 skills operativas** para guiarte o ejecutar la puesta en marcha paso a paso (ver [AGENTS.md](./AGENTS.md)).
+
+### Prerrequisitos mínimos
+
+- **Python 3.11+** *(validado en 3.12.10)*, **Git**, **Antigravity CLI (`agy`)** y una cuenta **Snowflake**.
+- Detalle completo de versiones y librerías en [stack/STACK.md](./stack/STACK.md).
+
+### Puesta en marcha rápida (Windows PowerShell)
+
+```powershell
+# 1. Clonar el repositorio e instalar el stack reproducible del puente MCP
+git clone https://github.com/seb-glz22/mcp-snowflake.git
+cd mcp-snowflake
+python -m pip install -r stack/requirements.txt
+
+# 2. Generar tu par de claves RSA-2048 cifrado (la passphrase nunca se guarda en disco)
+python toolkit/scripts/make_keys.py
+python toolkit/scripts/export_pubkey_oneline.py
+```
+
+3. **Registrar el usuario técnico en Snowflake (en MAYÚSCULAS):** pega la salida de una sola línea en [`toolkit/sql/01_create_mcp_user.sql`](./toolkit/sql/01_create_mcp_user.sql) y ejecútalo en Snowsight con un rol de mínimo privilegio.
+4. **Activar la política de solo lectura y registrar el servidor MCP:**
+   - Copia [`toolkit/configs/snowflake_mcp_service_config.readonly.yaml`](./toolkit/configs/snowflake_mcp_service_config.readonly.yaml) a `~/.snowflake/keys/snowflake_mcp_service_config.yaml`.
+   - Adapta [`toolkit/configs/mcp_config.example.json`](./toolkit/configs/mcp_config.example.json) con tu cuenta Snowflake y guárdalo en `~/.gemini/config/mcp_config.json` *(sin secretos)*.
+5. **Validar, arrancar en RAM y ejecutar el smoke-test:**
+
+```powershell
+# Comprobar entorno y ausencia de fugas de secretos
+python toolkit/scripts/verify_env.py
+
+# Cargar passphrase solo en RAM de esta consola y lanzar agy
+.\toolkit\scripts\start_agy_mcp.ps1
+```
+
+Una vez dentro de `agy`, ejecuta las consultas de [`toolkit/sql/02_smoke_test_readonly.sql`](./toolkit/sql/02_smoke_test_readonly.sql). Al terminar tu sesión, cierra de forma segura con:
+
+```powershell
+.\toolkit\scripts\close_session_mcp.ps1 -DisableServer
+```
+
+---
+
+## Conclusión y horizonte: Cloudflare Code Mode
+
+Conectar agentes a bases de datos y aplicaciones corporativas mediante **MCP clásico** resuelve de forma excelente la primera ola de adopción (pocos servidores, herramientas acotadas, gobernanza clara). Sin embargo, cuando una organización escala hacia ecosistemas completos —ERPs, CRMs o nubes con cientos o miles de endpoints—, el modelo tradicional encuentra un límite físico: **la inflación de contexto (*tool-definition bloat*)**.
+
+> **Ejemplo de frontera real:** Exponer una API corporativa completa de más de 2.500 endpoints como herramientas MCP individuales supera el **1,17 millones de tokens** solo en definiciones antes de procesar la primera pregunta del usuario.
+
+Como evolución natural de esta práctica para una próxima iteración, destacamos el patrón **Cloudflare Code Mode** (`@cloudflare/codemode`):
+
+- Reduce la superficie expuesta al modelo a **dos únicas herramientas** (`search()` y `execute()`), comprimiendo el consumo de definiciones en **~99,9 %** (de ~1,17M a **~1.000 tokens fijos**).
+- Permite al agente buscar solo los endpoints relevantes y ejecutar pequeñas piezas de código en un **sandbox V8 aislado sin acceso libre a internet**, encadenando llamadas en un único viaje y devolviendo únicamente el resultado consolidado.
+
+Para el negocio, combinar **MCP gobernado hoy** con **Code Mode mañana** significa pasar de prototipos aislados a una capa corporativa de automatización escalable, auditable y económicamente viable.
+
+---
+
+## Serie completa de papers y recursos del repositorio
+
+Este repositorio organiza el conocimiento en **tres papers complementarios** diseñados para audiencias distintas, todos respaldados por el mismo código reproducible:
+
+| Paper | Enfoque y audiencia | Documento | Estado |
+| :--- | :--- | :--- | :--- |
+| **Paper 1 — Resumen Ejecutivo & Negocio** | Dirección, managers y perfiles de negocio: ROI, *Governed Vibe Coding*, casos multi-ecosistema y quickstart | [`README.md`](./README.md) *(este documento)* | **Publicado** |
+| **Paper 2 — Investigación Científica y Técnica** | Investigadores, arquitectos e ingeniería: marco teórico MCP, criptografía RSA/JWT, AST `sqlglot`, incidentes empíricos y análisis de Cloudflare Code Mode | [`papers/02-scientific-research-paper.md`](./papers/02-scientific-research-paper.md) | *Siguiente fase* |
+| **Paper 3 — Guía Paso a Paso Sin Cajas Negras** | Perfiles no técnicos: explicación exhaustiva con analogías cotidianas, criterio práctico (*cuándo importa y cuándo no*) y recorrido guiado sin copiar a ciegas | [`papers/03-guia-sin-cajas-negras.md`](./papers/03-guia-sin-cajas-negras.md) | *Próxima fase* |
+
+### Navegación rápida del repositorio
+
+- **Stack y dependencias exactas:** [`stack/STACK.md`](./stack/STACK.md) · [`stack/requirements.txt`](./stack/requirements.txt)
+- **Scripts, configuraciones y SQL sanitizados:** [`toolkit/README.md`](./toolkit/README.md)
+- **Skills portables para agentes (`agy`, Claude Code, Codex):** [`.agents/skills/README.md`](./.agents/skills/README.md) · [`AGENTS.md`](./AGENTS.md)
+- **Catálogo de diagramas vectoriales SVG:** [`assets/diagrams/README.md`](./assets/diagrams/README.md)

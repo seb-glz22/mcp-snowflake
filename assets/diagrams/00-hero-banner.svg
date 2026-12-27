@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">MCP + Snowflake + Antigravity CLI — Governed Vibe Coding sobre Datos Empresariales</title>
+  <desc id="hero-desc">Portada visual del Paper 1: integración replicable mediante Model Context Protocol entre Antigravity CLI y Snowflake con cifrado RSA-2048 PKCS#8 y guardrails de solo lectura sqlglot.</desc>
+  <defs>
+    <linearGradient id="bg-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#0F2540"/>
+    </linearGradient>
+    <linearGradient id="accent-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <marker id="hero-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#38BDF8"/>
+    </marker>
+    <pattern id="subtle-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.75" opacity="0.55"/>
+    </pattern>
+    <clipPath id="hero-clip">
+      <rect x="8" y="8" width="1184" height="264" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer frame safe for both GitHub Light & Dark modes -->
+  <rect x="8" y="8" width="1184" height="264" rx="20" fill="url(#bg-hero)"/>
+  <g clip-path="url(#hero-clip)">
+    <rect x="8" y="8" width="1184" height="264" fill="url(#subtle-grid)"/>
+    <rect x="8" y="8" width="1184" height="6" fill="url(#accent-bar)"/>
+  </g>
+  <rect x="8" y="8" width="1184" height="264" rx="20" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Left Executive Copy -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Eyebrow Pill -->
+    <rect x="48" y="38" width="308" height="28" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <circle cx="66" cy="52" r="4" fill="#38BDF8"/>
+    <text x="80" y="56" font-size="11" font-weight="700" letter-spacing="0.9" fill="#E0F2FE">SERIE DE PAPERS · ENTREGABLE 1 DE 3</text>
+
+    <!-- Main Headline -->
+    <text x="48" y="114" font-size="31" font-weight="800" fill="#F8FAFC">MCP + Snowflake + Antigravity CLI</text>
+    <text x="48" y="150" font-size="22" font-weight="700" fill="#38BDF8">Governed Vibe Coding sobre Datos Empresariales</text>
+
+    <!-- Subtitle -->
+    <text x="48" y="184" font-size="14" fill="#CBD5E1">Arquitectura replicable para que perfiles de negocio prototipen sobre datos reales</text>
+    <text x="48" y="204" font-size="14" fill="#94A3B8">en sandboxes gobernados — acelerando la innovación sin comprometer seguridad ni costes.</text>
+
+    <!-- 3 Key Pillar Badges -->
+    <rect x="48" y="222" width="176" height="28" rx="8" fill="#0F172A" stroke="#10B981" stroke-width="1" stroke-opacity="0.7"/>
+    <circle cx="64" cy="236" r="4" fill="#10B981"/>
+    <text x="76" y="240" font-size="12" font-weight="600" fill="#D1FAE5">RSA-2048 PKCS#8</text>
+
+    <rect x="236" y="222" width="212" height="28" rx="8" fill="#0F172A" stroke="#0EA5E9" stroke-width="1" stroke-opacity="0.7"/>
+    <circle cx="252" cy="236" r="4" fill="#0EA5E9"/>
+    <text x="264" y="240" font-size="12" font-weight="600" fill="#E0F2FE">Solo Lectura (sqlglot)</text>
+
+    <rect x="460" y="222" width="196" height="28" rx="8" fill="#0F172A" stroke="#818CF8" stroke-width="1" stroke-opacity="0.7"/>
+    <circle cx="476" cy="236" r="4" fill="#818CF8"/>
+    <text x="488" y="240" font-size="12" font-weight="600" fill="#E0E7FF">Replicable en 5 Pasos</text>
+  </g>
+
+  <!-- Right Mini Visual Schematic Card -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="780" y="36" width="376" height="212" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#334155" stroke-width="1.2"/>
+    <text x="804" y="62" font-size="11" font-weight="700" letter-spacing="0.8" fill="#94A3B8">ARQUITECTURA VERIFICADA EN LOCAL</text>
+
+    <!-- Node 1: AGY -->
+    <rect x="804" y="82" width="92" height="84" rx="12" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.5"/>
+    <!-- Terminal Icon -->
+    <g transform="translate(838, 96)">
+      <rect x="0" y="0" width="24" height="20" rx="4" fill="none" stroke="#A5B4FC" stroke-width="1.8"/>
+      <path d="M5 7 L10 10 L5 13" fill="none" stroke="#A5B4FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="12" y1="13" x2="18" y2="13" stroke="#A5B4FC" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <text x="850" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">agy</text>
+    <text x="850" y="152" text-anchor="middle" font-size="10" fill="#C7D2FE">Host MCP</text>
+
+    <!-- Arrow 1 -->
+    <line x1="896" y1="124" x2="922" y2="124" stroke="#38BDF8" stroke-width="2" marker-end="url(#hero-arrow)"/>
+
+    <!-- Node 2: MCP Guardrail -->
+    <rect x="924" y="82" width="92" height="84" rx="12" fill="#064E3B" fill-opacity="0.65" stroke="#10B981" stroke-width="1.5"/>
+    <!-- Shield Icon -->
+    <g transform="translate(958, 94)">
+      <path d="M12 1 L22 5 V12 C22 18 17.5 22.5 12 24 C6.5 22.5 2 18 2 12 V5 Z" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M8 12.5 L11 15.5 L16.5 9.5" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="970" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">MCP</text>
+    <text x="970" y="152" text-anchor="middle" font-size="10" fill="#A7F3D0">sqlglot RO</text>
+
+    <!-- Arrow 2 -->
+    <line x1="1016" y1="124" x2="1042" y2="124" stroke="#38BDF8" stroke-width="2" marker-end="url(#hero-arrow)"/>
+
+    <!-- Node 3: Snowflake -->
+    <rect x="1044" y="82" width="92" height="84" rx="12" fill="#0C4A6E" fill-opacity="0.7" stroke="#38BDF8" stroke-width="1.5"/>
+    <!-- Snowflake Icon -->
+    <g transform="translate(1078, 94)" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round">
+      <line x1="12" y1="2" x2="12" y2="22"/>
+      <line x1="2" y1="12" x2="22" y2="12"/>
+      <line x1="5" y1="5" x2="19" y2="19"/>
+      <line x1="19" y1="5" x2="5" y2="19"/>
+      <circle cx="12" cy="12" r="3" fill="#0C4A6E"/>
+    </g>
+    <text x="1090" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Snowflake</text>
+    <text x="1090" y="152" text-anchor="middle" font-size="10" fill="#BAE6FD">Sandbox</text>
+
+    <!-- Security Footnote Pill inside right card -->
+    <rect x="804" y="182" width="332" height="46" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <!-- Key Icon -->
+    <g transform="translate(818, 195)">
+      <circle cx="7" cy="10" r="5" fill="none" stroke="#34D399" stroke-width="1.8"/>
+      <path d="M12 10 H23 M19 10 V14 M22 10 V13" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <text x="850" y="201" font-size="11.5" font-weight="700" fill="#F1F5F9">SNOWFLAKE_JWT · Passphrase solo en RAM</text>
+    <text x="850" y="218" font-size="10.5" fill="#94A3B8">Cero credenciales en disco, Git o mcp_config.json</text>
+  </g>
+</svg>

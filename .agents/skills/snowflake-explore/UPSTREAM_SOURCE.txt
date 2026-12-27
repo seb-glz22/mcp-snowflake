@@ -1,0 +1,4 @@
+Repository: https://github.com/Snowflake-Labs/snowflake-ai-kit
+Branch: main
+Path: plugins/snowflake-mcp-devin/skills/snowflake-explore
+RootLicenseFile: LICENSE

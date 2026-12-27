@@ -1,0 +1,28 @@
+# Politica temporal para pruebas DDL controladas (Create=true, destructivas bloqueadas)
+# ADVERTENCIA: Revertir a Create: false al terminar la fase de pruebas y reiniciar el servidor MCP.
+other_services:
+  object_manager: false
+  query_manager: true
+  semantic_manager: false
+
+sql_statement_permissions:
+  - Select: true
+  - Show: true
+  - Describe: true
+  - Use: true
+  - Command: true
+  - Create: true
+  - Alter: false
+  - Comment: false
+  - Commit: false
+  - Copy: false
+  - Delete: false
+  - Drop: false
+  - Grant: false
+  - Insert: false
+  - Merge: false
+  - Revoke: false
+  - Transaction: false
+  - TruncateTable: false
+  - Update: false
+  - Unknown: false

@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "snowflake-labs-mcp": {
+      "command": "C:\\Users\\<TU_USUARIO_WINDOWS>\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\snowflake-labs-mcp.exe",
+      "args": [
+        "--service-config-file",
+        "C:\\Users\\<TU_USUARIO_WINDOWS>\\.snowflake\\keys\\snowflake_mcp_service_config.yaml",
+        "--account",
+        "<TU_SNOWFLAKE_ORG-ACCOUNT>",
+        "--user",
+        "AGY_MCP_USER",
+        "--authenticator",
+        "SNOWFLAKE_JWT",
+        "--private-key-file",
+        "C:\\Users\\<TU_USUARIO_WINDOWS>\\.snowflake\\keys\\rsa_key.p8",
+        "--role",
+        "<TU_ROL_MINIMO_PRIVILEGIO>",
+        "--warehouse",
+        "COMPUTE_WH"
+      ],
+      "disabled": false
+    }
+  }
+}

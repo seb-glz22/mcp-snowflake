@@ -1,0 +1,28 @@
+# Politica de permisos SQL por defecto (MODO SOLO LECTURA ESTRICTO)
+# Copiar a: ~/.snowflake/keys/snowflake_mcp_service_config.yaml
+other_services:
+  object_manager: false
+  query_manager: true
+  semantic_manager: false
+
+sql_statement_permissions:
+  - Select: true
+  - Show: true
+  - Describe: true
+  - Use: true
+  - Command: true
+  - Alter: false
+  - Comment: false
+  - Commit: false
+  - Copy: false
+  - Create: false
+  - Delete: false
+  - Drop: false
+  - Grant: false
+  - Insert: false
+  - Merge: false
+  - Revoke: false
+  - Transaction: false
+  - TruncateTable: false
+  - Update: false
+  - Unknown: false
