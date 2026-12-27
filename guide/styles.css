@@ -212,7 +212,7 @@ section[id], div[id] {
   color: var(--steel-900);
 }
 
-/* ---- Deep-Dive Section Links to Paper 3 ---- */
+/* ---- Deep-Dive Section Links to Zero-Black-Box Docs ---- */
 .section-head-row {
   display: flex;
   align-items: flex-end;
@@ -915,6 +915,7 @@ section[id], div[id] {
   flex-direction: column;
   gap: 10px;
 }
+[hidden] { display: none !important; }
 .jwt-alert strong { display: block; font-size: 0.88rem; color: #7F1D1D; }
 .jwt-alert p { margin: 4px 0 0; font-size: 0.82rem; color: #7F1D1D; }
 
@@ -1182,10 +1183,15 @@ section[id], div[id] {
   .criterion-grid, .lookup-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
-  .shell { padding: 0 16px; }
+  .shell { padding: 0 14px; }
   .hide-sm { display: none; }
-  .brand-sub { font-size: 0.68rem; }
-  .header-paper-btn { font-size: 0.7rem; padding: 0 8px; min-height: 32px; }
+  .header-inner { gap: 8px; }
+  .brand { gap: 7px; }
+  .brand-mark { width: 28px; height: 22px; }
+  .brand-text strong { font-size: 0.92rem; }
+  .brand-sub { display: none; }
+  .header-actions { gap: 5px; }
+  .header-paper-btn { font-size: 0.67rem; padding: 0 7px; min-height: 32px; }
   .bridge-hud, .pillar-tabs, .factor-cards, .game-buttons, .policy-toggle, .form-grid, .criterion-grid, .lookup-grid {
     grid-template-columns: 1fr;
   }

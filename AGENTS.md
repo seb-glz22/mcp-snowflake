@@ -1,6 +1,6 @@
 # Instrucciones para Agentes de IA en este Repositorio
 
-Este repositorio contiene el ecosistema replicable para conectar un cliente MCP como **Antigravity CLI (`agy`)** con **Snowflake** mediante **`snowflake-labs-mcp`** y autenticación criptográfica **RSA PKCS#8 (`SNOWFLAKE_JWT`)**, acompañado de una serie de tres papers especializados.
+Este repositorio contiene el ecosistema replicable para conectar un cliente MCP como **Antigravity CLI (`agy`)** con **Snowflake** mediante **`snowflake-labs-mcp`** y autenticación criptográfica **RSA PKCS#8 (`SNOWFLAKE_JWT`)**, acompañado de su Resumen Ejecutivo, Paper Scientific Research (EN), Documentación Zero-Black-Box (ES) y Guía Interactiva Web.
 
 ## Skills disponibles para montaje y operación (`.agents/skills/`)
 

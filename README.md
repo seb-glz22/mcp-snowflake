@@ -2,19 +2,19 @@
 
 <p align="center">
   <a href="https://seb-glz22.github.io/mcp-snowflake/guide/"><img src="https://img.shields.io/badge/GitHub%20Pages-Gu%C3%ADa%20Interactiva%20Web-FFC700?style=flat-square&labelColor=14171D" alt="GitHub Pages — Guía Interactiva Web" /></a>
-  <a href="./papers/02-scientific-research-paper.md"><img src="https://img.shields.io/badge/Paper%202%20(EN)-Scientific%20Research-4F46E5?style=flat-square&labelColor=14171D" alt="Paper 2 — Scientific Research (EN)" /></a>
-  <a href="./papers/03-guia-sin-cajas-negras.md"><img src="https://img.shields.io/badge/Paper%203%20(ES)-Gu%C3%ADa%20Sin%20Cajas%20Negras-0284C7?style=flat-square&labelColor=14171D" alt="Paper 3 — Guía Sin Cajas Negras (ES)" /></a>
+  <a href="./papers/scientific-research-paper.md"><img src="https://img.shields.io/badge/Paper%20(EN)-Scientific%20Research-4F46E5?style=flat-square&labelColor=14171D" alt="Paper (EN) — Scientific Research" /></a>
+  <a href="./papers/documentacion-zero-black-box.md"><img src="https://img.shields.io/badge/Documentaci%C3%B3n%20(ES)-Zero--Black--Box-0284C7?style=flat-square&labelColor=14171D" alt="Documentación (ES) — Zero-Black-Box" /></a>
   <a href="#evidencia-real-caso-práctico-validado-en-snowflake"><img src="https://img.shields.io/badge/Security-RSA--2048%20%7C%20sqlglot%20RO-059669?style=flat-square&labelColor=14171D" alt="Security — RSA-2048 | sqlglot RO" /></a>
 </p>
 
 <p align="center">
-  <strong>Paper 1 de 3 · Resumen Ejecutivo y Tesis de Negocio</strong><br/>
+  <strong>Resumen Ejecutivo y Tesis de Negocio</strong><br/>
   <a href="#la-oportunidad-por-qué-las-mejores-ideas-de-negocio-se-estancan">Tesis de Negocio</a> ·
   <a href="#ecosistema-multi-herramienta-qué-desbloquea-mcp-en-cada-vertical">Casos de Uso</a> ·
   <a href="#evidencia-real-caso-práctico-validado-en-snowflake">Caso Probado</a> ·
   <a href="#replicación-en-5-pasos-en-cualquier-pc">Replicar en 5 Pasos</a> ·
   <a href="#conclusión-y-horizonte-cloudflare-code-mode">Cloudflare Code Mode</a> ·
-  <a href="#serie-completa-de-papers-y-recursos-del-repositorio">Trilogía &amp; Web</a>
+  <a href="#documentación-del-repositorio-y-recursos">Documentos &amp; Web</a>
 </p>
 
 ---
@@ -142,16 +142,16 @@ Para el negocio, combinar **MCP gobernado hoy** con **Code Mode mañana** signif
 
 ---
 
-## Serie completa de papers y recursos del repositorio
+## Documentación del repositorio y recursos
 
-Este repositorio organiza el conocimiento en **tres papers complementarios** diseñados para audiencias distintas, todos respaldados por el mismo código reproducible:
+Este repositorio organiza el conocimiento en **formatos complementarios** diseñados para audiencias distintas, todos respaldados por el mismo código reproducible:
 
-| Paper | Enfoque y audiencia | Documento | Estado |
+| Documento | Enfoque y audiencia | Acceso | Estado |
 | :--- | :--- | :--- | :--- |
-| **Paper 1 — Resumen Ejecutivo & Negocio** | Dirección, managers y perfiles de negocio: ROI, *Governed Vibe Coding*, casos multi-ecosistema y quickstart | [`README.md`](./README.md) *(este documento)* | **Publicado** |
-| **Paper 2 — Investigación Científica y Técnica (EN)** | Investigadores, arquitectos e ingeniería: marco teórico MCP, criptografía RSA/JWT, AST `sqlglot`, incidentes empíricos y análisis de Cloudflare Code Mode | [`papers/02-scientific-research-paper.md`](./papers/02-scientific-research-paper.md) | **Publicado (EN)** |
-| **Paper 3 — Guía Paso a Paso Sin Cajas Negras** | Perfiles no técnicos: explicación exhaustiva con analogías cotidianas, criterio práctico (*cuándo importa y cuándo no*) y recorrido guiado sin copiar a ciegas | [`papers/03-guia-sin-cajas-negras.md`](./papers/03-guia-sin-cajas-negras.md) | **Publicado** |
-| **Guía Web Interactiva (Complemento del Paper 3)** | Experiencia interactiva en GitHub Pages: puente clicable, prueba de carga RSA/RAM, minijuego Aduana `sqlglot`, taller de 6 hitos, laboratorio SHA-256 y deslizador Cloudflare Code Mode | [Abrir Web Interactiva](https://seb-glz22.github.io/mcp-snowflake/guide/) · [`guide/index.html`](./guide/index.html) | **Publicado** |
+| **Resumen Ejecutivo y Tesis de Negocio** | Dirección, managers y perfiles de negocio: ROI, *Governed Vibe Coding*, casos multi-ecosistema y quickstart | [`README.md`](./README.md) *(este documento)* | **Publicado (ES)** |
+| **Paper (EN) — Scientific Research** | Investigadores, arquitectos e ingeniería: marco teórico MCP, criptografía RSA/JWT, AST `sqlglot`, incidentes empíricos y análisis de Cloudflare Code Mode | [`papers/scientific-research-paper.md`](./papers/scientific-research-paper.md) | **Publicado (EN)** |
+| **Documentación Zero-Black-Box (ES)** | Perfiles no técnicos y aprendizaje pedagógico: explicación exhaustiva con analogías cotidianas, criterio práctico (*cuándo importa y cuándo no*) y recorrido guiado sin copiar a ciegas | [`papers/documentacion-zero-black-box.md`](./papers/documentacion-zero-black-box.md) | **Publicado (ES)** |
+| **Guía Interactiva Web (GitHub Pages)** | Síntesis visual e interactiva de la Documentación Zero-Black-Box: puente clicable, prueba de carga RSA/RAM, minijuego Aduana `sqlglot`, taller de 6 hitos, laboratorio SHA-256 y deslizador Cloudflare Code Mode | [Abrir Web Interactiva](https://seb-glz22.github.io/mcp-snowflake/guide/) · [`guide/index.html`](./guide/index.html) | **Publicado (Web)** |
 
 ### Navegación rápida del repositorio
 

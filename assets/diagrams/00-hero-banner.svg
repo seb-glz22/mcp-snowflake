@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">MCP + Snowflake + Antigravity CLI — Governed Vibe Coding sobre Datos Empresariales</title>
-  <desc id="hero-desc">Portada visual del Paper 1: integración replicable mediante Model Context Protocol entre Antigravity CLI y Snowflake con cifrado RSA-2048 PKCS#8 y guardrails de solo lectura sqlglot.</desc>
+  <desc id="hero-desc">Portada visual del Resumen Ejecutivo: integración replicable mediante Model Context Protocol entre Antigravity CLI y Snowflake con cifrado RSA-2048 PKCS#8 y guardrails de solo lectura sqlglot.</desc>
   <defs>
     <linearGradient id="bg-hero" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0B1220"/>
@@ -34,9 +34,9 @@
   <!-- Left Executive Copy -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
     <!-- Eyebrow Pill -->
-    <rect x="48" y="38" width="308" height="28" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
+    <rect x="48" y="38" width="360" height="28" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6"/>
     <circle cx="66" cy="52" r="4" fill="#38BDF8"/>
-    <text x="80" y="56" font-size="11" font-weight="700" letter-spacing="0.9" fill="#E0F2FE">SERIE DE PAPERS · ENTREGABLE 1 DE 3</text>
+    <text x="80" y="56" font-size="11" font-weight="700" letter-spacing="0.9" fill="#E0F2FE">RESUMEN EJECUTIVO · ARQUITECTURA REPLICABLE</text>
 
     <!-- Main Headline -->
     <text x="48" y="114" font-size="31" font-weight="800" fill="#F8FAFC">MCP + Snowflake + Antigravity CLI</text>

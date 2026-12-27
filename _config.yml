@@ -1,5 +1,5 @@
 title: "MCP + Snowflake + Antigravity CLI (agy)"
-description: "Serie de tres papers técnicos, ejecutivos y divulgativos sobre la integración Model Context Protocol (MCP) entre Antigravity CLI y Snowflake."
+description: "Integración Model Context Protocol (MCP) entre Antigravity CLI y Snowflake: Resumen Ejecutivo, Paper Scientific Research (EN), Documentación Zero-Black-Box (ES) y Guía Web Interactiva."
 theme: jekyll-theme-primer
 markdown: kramdown
 kramdown:
@@ -13,7 +13,11 @@ relative_links:
   enabled: true
   collections: true
 exclude:
+  - .agents/
   - _sources/
   - _authoring/
   - "*.ps1"
   - "*.py"
+  - "*.sql"
+  - "*.yaml"
+  - "*.json"

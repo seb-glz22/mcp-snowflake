@@ -1,13 +1,14 @@
 <p align="center">
-  <a href="../README.md">← Back to Paper 1 (Executive Overview)</a> ·
-  <strong>Paper 2 of 3 · Scientific &amp; Technical Research Paper (EN)</strong> ·
-  <a href="./03-guia-sin-cajas-negras.md">Paper 3 (Non-Technical Guide) →</a>
+  <a href="../README.md">← Executive Summary (README)</a> ·
+  <strong>Paper (EN) · Scientific Research</strong> ·
+  <a href="./documentacion-zero-black-box.md">Documentación Zero-Black-Box (ES) →</a> ·
+  <a href="https://seb-glz22.github.io/mcp-snowflake/guide/">Interactive Web Guide</a>
 </p>
 
 # Defense-in-Depth Agentic Data Access via the Model Context Protocol: Cryptographic Authentication, AST-Level SQL Guardrails, Empirical Failure Analysis on Snowflake, and the Cloudflare Code Mode Scaling Frontier
 
-> **Document Classification:** Technical Research Paper & Reproducible Systems Case Study  
-> **Language:** English · **Series:** Paper 2 of 3 (`mcp-snowflake`)  
+> **Document Classification:** Scientific & Technical Research Paper · Reproducible Systems Case Study  
+> **Language:** English · **Repository:** `mcp-snowflake`  
 > **Companion Artifacts:** [Pinned Software Stack](../stack/STACK.md) · [Sanitized Replication Toolkit](../toolkit/README.md) · [Portable Agent Skills](../.agents/skills/README.md)
 
 ---
@@ -340,6 +341,7 @@ This paper presented a rigorously documented, reproducible, and empirically vali
 ---
 
 <p align="center">
-  <a href="../README.md">← Back to Paper 1 (Executive Overview)</a> ·
-  <a href="./03-guia-sin-cajas-negras.md">Next: Paper 3 (Non-Technical Zero-Black-Box Guide) →</a>
+  <a href="../README.md">← Executive Summary (README)</a> ·
+  <a href="./documentacion-zero-black-box.md">Documentación Zero-Black-Box (ES) →</a> ·
+  <a href="https://seb-glz22.github.io/mcp-snowflake/guide/">Interactive Web Guide</a>
 </p>

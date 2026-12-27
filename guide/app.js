@@ -5,8 +5,8 @@
 (function () {
   "use strict";
 
-  const PAPER3_BASE =
-    "https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/03-guia-sin-cajas-negras.md";
+  const ZERO_BLACK_BOX_BASE =
+    "https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md";
 
   /* ------------------------------------------------------------------------
      PURE-JS SHA-256 (Guaranteed deterministic on file:// AND HTTPS)
@@ -76,7 +76,7 @@
         "Lee el archivo local ~/.gemini/config/mcp_config.json (sin secretos), carga las skills de .agents/skills/ bajo demanda y arranca el servidor MCP como proceso hijo.",
       why: "Separa la conversación humana de la conexión técnica con la nube.",
       anchor: "#22-qu%C3%A9-es-agy-y-qu%C3%A9-es-snowflake-labs-mcp",
-      anchorLabel: "Leer Sec. 2.2 en Paper 3"
+      anchorLabel: "Leer Sec. 2.2 · Zero-Black-Box"
     },
     {
       short: "2 · Estándar MCP",
@@ -88,7 +88,7 @@
         "Se ejecuta en tu propio PC sin abrir puertos de red hacia internet. Expone una única herramienta acotada: run_snowflake_query.",
       why: "Evita integraciones frágiles a medida y reduce la superficie de exposición.",
       anchor: "#21-qu%C3%A9-es-mcp-model-context-protocol-y-por-qu%C3%A9-todo-el-mundo-habla-de-%C3%A9l",
-      anchorLabel: "Leer Sec. 2.1 en Paper 3"
+      anchorLabel: "Leer Sec. 2.1 · Zero-Black-Box"
     },
     {
       short: "3 · Llaves RSA + RAM",
@@ -100,7 +100,7 @@
         "El conector descifra rsa_key.p8 en RAM y firma un pase temporal RS256. El usuario técnico debe crearse en MAYÚSCULAS (AGY_MCP_USER) para evitar el error real 250001.",
       why: "Elimina contraseñas estáticas y evita fugas al subir proyectos a GitHub.",
       anchor: "#23-por-qu%C3%A9-tenemos-que-fabricar-dos-llaves-rsa-en-vez-de-usar-usuario-y-contrase%C3%B1a",
-      anchorLabel: "Leer Sec. 2.3 en Paper 3"
+      anchorLabel: "Leer Sec. 2.3 · Zero-Black-Box"
     },
     {
       short: "4 · Aduana sqlglot + RBAC",
@@ -112,7 +112,7 @@
         "snowflake_mcp_service_config.yaml permite Select, Show, Describe, Use y Command, y bloquea Drop, Delete, Update, Alter y Unknown. En la nube, ROLE_MCP_ANALYST_RO refuerza solo lectura.",
       why: "Frena operaciones destructivas antes de tocar datos reales.",
       anchor: "#25-qu%C3%A9-hace-el-archivo-yaml-de-reglas-sqlglot-y-por-qu%C3%A9-se-suma-al-rbac-de-snowflake",
-      anchorLabel: "Leer Sec. 2.5 en Paper 3"
+      anchorLabel: "Leer Sec. 2.5 · Zero-Black-Box"
     }
   ];
 
@@ -148,7 +148,7 @@
         <h3>${p.techTitle}</h3>
         <p>${p.techBody}</p>
         <div class="sheet-meta-bar">
-          <a class="inline-deep-link" href="${PAPER3_BASE}${p.anchor}" target="_blank" rel="noopener">${p.anchorLabel}</a>
+          <a class="inline-deep-link" href="${ZERO_BLACK_BOX_BASE}${p.anchor}" target="_blank" rel="noopener">${p.anchorLabel}</a>
         </div>
       </div>
     `;
@@ -891,7 +891,7 @@
       ? LOOKUP_ITEMS.slice(0, 6)
       : LOOKUP_ITEMS.filter((it) => (it.title + " " + it.body).toLowerCase().includes(q));
     if (!filtered.length) {
-      lookupResults.innerHTML = `<div class="lookup-card"><strong>Sin coincidencias locales</strong><p>Prueba otra palabra o revisa el glosario completo en la Sección 8 del Paper 3.</p></div>`;
+      lookupResults.innerHTML = `<div class="lookup-card"><strong>Sin coincidencias locales</strong><p>Prueba otra palabra o revisa el glosario completo en la Sección 8 de la Documentación Zero-Black-Box.</p></div>`;
       return;
     }
     lookupResults.innerHTML = filtered

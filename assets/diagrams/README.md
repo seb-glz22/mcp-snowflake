@@ -17,14 +17,14 @@ Todos los diagramas de esta serie de papers se construyen como **archivos `.svg`
 
 ## Inventario de diagramas
 
-| ID | Archivo | Paper | Estado | Propósito |
+| ID | Archivo | Documento | Estado | Propósito |
 | :--- | :--- | :--- | :--- | :--- |
-| D0 | [`00-hero-banner.svg`](./00-hero-banner.svg) | Paper 1 (Ejecutivo) | **Verificado (Light + Dark)** | Cabecera visual ejecutiva del repositorio (`agy` ↔ `MCP` ↔ `Snowflake`) |
-| D1 | [`01-vibe-coding-governance-loop.svg`](./01-vibe-coding-governance-loop.svg) | Paper 1 (Ejecutivo) | **Verificado (Light + Dark)** | Comparativa de flujo tradicional frente a *Governed Vibe Coding* con sandbox MCP |
-| D2 | [`02-business-mcp-ecosystem.svg`](./02-business-mcp-ecosystem.svg) | Paper 1 (Ejecutivo) | **Verificado (Light + Dark)** | Ecosistema multi-plataforma: `agy` + MCP hacia Snowflake (validado), AWS, Odoo, M365, ERPs y CRMs |
-| D3 | [`03-mcp-architecture-security.svg`](./03-mcp-architecture-security.svg) | Paper 2 (Scientific — EN) | **Verificado (Light + Dark)** | Arquitectura técnica completa: PowerShell RAM-only → `agy` (`stdio`/JSON-RPC 2.0) → `snowflake-labs-mcp` (`sqlglot`) → `SNOWFLAKE_JWT` → Snowflake |
-| D4 | [`04-rsa-jwt-auth-handshake.svg`](./04-rsa-jwt-auth-handshake.svg) | Paper 2 (Scientific — EN) | **Verificado (Light + Dark)** | Ciclo criptográfico RSA-2048 PKCS#8 (PBES2/AES-256-CBC) + normalización JWT (`user.upper()`) e Incidente #1 |
-| D5 | [`05-mcp-vs-cloudflare-codemode.svg`](./05-mcp-vs-cloudflare-codemode.svg) | Paper 2 (Scientific — EN) | **Verificado (Light + Dark)** | Comparativa arquitectónica: MCP clásico (*tool bloat*) vs. Cloudflare Code Mode (`search()` + `execute()` en V8 isolates) |
-| D6 | [`06-analogia-puente-mcp.svg`](./06-analogia-puente-mcp.svg) | Paper 3 (Sin Cajas Negras) | **Verificado (Light + Dark)** | Mapa visual por analogías: asistente coordinador, enchufe USB-C, candado abierto/llave y reglamento del museo |
-| D7 | [`07-guia-paso-a-paso-roadmap.svg`](./07-guia-paso-a-paso-roadmap.svg) | Paper 3 (Sin Cajas Negras) | **Verificado (Light + Dark)** | Hoja de ruta visual en 6 hitos verificables con checkpoints desde cero hasta la primera consulta segura |
-| D8 | [`08-que-importa-semaforo-criterio.svg`](./08-que-importa-semaforo-criterio.svg) | Paper 3 (Sin Cajas Negras) | **Verificado (Light + Dark)** | Semáforo de criterio práctico: qué es innegociable, qué conviene entender y qué delegar al toolkit |
+| D0 | [`00-hero-banner.svg`](./00-hero-banner.svg) | Resumen Ejecutivo (README) | **Verificado (Light + Dark)** | Cabecera visual ejecutiva del repositorio (`agy` ↔ `MCP` ↔ `Snowflake`) |
+| D1 | [`01-vibe-coding-governance-loop.svg`](./01-vibe-coding-governance-loop.svg) | Resumen Ejecutivo (README) | **Verificado (Light + Dark)** | Comparativa de flujo tradicional frente a *Governed Vibe Coding* con sandbox MCP |
+| D2 | [`02-business-mcp-ecosystem.svg`](./02-business-mcp-ecosystem.svg) | Resumen Ejecutivo (README) | **Verificado (Light + Dark)** | Ecosistema multi-plataforma: `agy` + MCP hacia Snowflake (validado), AWS, Odoo, M365, ERPs y CRMs |
+| D3 | [`03-mcp-architecture-security.svg`](./03-mcp-architecture-security.svg) | Paper (EN) · Scientific Research | **Verificado (Light + Dark)** | Arquitectura técnica completa: PowerShell RAM-only → `agy` (`stdio`/JSON-RPC 2.0) → `snowflake-labs-mcp` (`sqlglot`) → `SNOWFLAKE_JWT` → Snowflake |
+| D4 | [`04-rsa-jwt-auth-handshake.svg`](./04-rsa-jwt-auth-handshake.svg) | Paper (EN) · Scientific Research | **Verificado (Light + Dark)** | Ciclo criptográfico RSA-2048 PKCS#8 (PBES2/AES-256-CBC) + normalización JWT (`user.upper()`) e Incidente #1 |
+| D5 | [`05-mcp-vs-cloudflare-codemode.svg`](./05-mcp-vs-cloudflare-codemode.svg) | Paper (EN) · Scientific Research | **Verificado (Light + Dark)** | Comparativa arquitectónica: MCP clásico (*tool bloat*) vs. Cloudflare Code Mode (`search()` + `execute()` en V8 isolates) |
+| D6 | [`06-analogia-puente-mcp.svg`](./06-analogia-puente-mcp.svg) | Documentación Zero-Black-Box (ES) | **Verificado (Light + Dark)** | Mapa visual por analogías: asistente coordinador, enchufe USB-C, candado abierto/llave y reglamento del museo |
+| D7 | [`07-guia-paso-a-paso-roadmap.svg`](./07-guia-paso-a-paso-roadmap.svg) | Documentación Zero-Black-Box (ES) | **Verificado (Light + Dark)** | Hoja de ruta visual en 6 hitos verificables con checkpoints desde cero hasta la primera consulta segura |
+| D8 | [`08-que-importa-semaforo-criterio.svg`](./08-que-importa-semaforo-criterio.svg) | Documentación Zero-Black-Box (ES) | **Verificado (Light + Dark)** | Semáforo de criterio práctico: qué es innegociable, qué conviene entender y qué delegar al toolkit |

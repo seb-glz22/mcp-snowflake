@@ -1,14 +1,15 @@
 <p align="center">
-  <a href="../README.md">← Volver al Paper 1 (Resumen Ejecutivo)</a> ·
-  <a href="./02-scientific-research-paper.md">Paper 2 (Investigación Científica · EN)</a> ·
-  <strong>Paper 3 de 3 · Guía Conceptual y Práctica Sin Cajas Negras</strong>
+  <a href="../README.md">← Resumen Ejecutivo (README)</a> ·
+  <a href="./scientific-research-paper.md">Paper (EN) · Scientific Research</a> ·
+  <strong>Documentación Zero-Black-Box (ES)</strong> ·
+  <a href="https://seb-glz22.github.io/mcp-snowflake/guide/">Guía Web Interactiva</a>
 </p>
 
-# Guía Conceptual y Práctica Sin Cajas Negras: Cómo Conectar un Agente de IA a Snowflake con MCP (Paso a Paso para Perfiles No Técnicos)
+# Documentación Zero-Black-Box: Cómo Conectar un Agente de IA a Snowflake con MCP (Paso a Paso Sin Cajas Negras)
 
 > **Propósito de esta guía:** Que puedas replicar de principio a fin la conexión segura entre un agente de IA (**Antigravity CLI, `agy`**) y **Snowflake** entendiendo **qué hace cada pieza, por qué existe, qué riesgo evita y cuándo NO necesitas preocuparte por un detalle técnico**. Nada de copiar y pegar código a ciegas.  
-> **Serie:** Paper 3 de 3 (`mcp-snowflake`) · **Idioma:** Español  
-> **Recursos acompañantes:** [Stack Técnico](../stack/STACK.md) · [Toolkit Sanitizado](../toolkit/README.md) · [Skills Portables](../.agents/skills/README.md)
+> **Metodología:** Documentación Zero-Black-Box · **Idioma:** Español · **Repositorio:** `mcp-snowflake`  
+> **Recursos acompañantes:** [Guía Web Interactiva](https://seb-glz22.github.io/mcp-snowflake/guide/) · [Stack Técnico](../stack/STACK.md) · [Toolkit Sanitizado](../toolkit/README.md) · [Skills Portables](../.agents/skills/README.md)
 
 ---
 
@@ -464,7 +465,7 @@ Si en algún momento aparece un error en pantalla, no entres en pánico. Esta ta
 
 ## 7. Mirando al futuro sin marearse: qué es Cloudflare Code Mode
 
-En los Papers 1 y 2 mencionamos que el siguiente paso evolutivo de esta práctica será experimentar con **Cloudflare Code Mode**. Aunque el nombre suene muy técnico, la idea detrás es facilísima de entender con una analogía de restaurante:
+En el Resumen Ejecutivo y en el Paper Scientific Research (EN) mencionamos que el siguiente paso evolutivo de esta práctica será experimentar con **Cloudflare Code Mode**. Aunque el nombre suene muy técnico, la idea detrás es facilísima de entender con una analogía de restaurante:
 
 - **Cómo funciona MCP clásico (lo que montaste hoy):**
   Imagina que llegas a un restaurante y, antes de poder decir *"hola"*, el camarero te obliga a leer en voz alta **el menú completo con todas las recetas e ingredientes**.
@@ -511,11 +512,12 @@ Guarda esta tabla a mano para tus conversaciones con equipos de Datos, Arquitect
 
 ---
 
-## Has completado la trilogía
+## Has recorrido el puente sin cajas negras
 
 Si llegaste hasta aquí, no solo sabes cómo conectar un agente de IA a Snowflake con estándares de ciberseguridad corporativa: **entiendes por qué existe cada pieza**, sabes dónde poner tu foco y puedes hablar el mismo idioma que tu equipo técnico.
 
 <p align="center">
-  <a href="../README.md">← Paper 1: Resumen Ejecutivo y Visión de Negocio</a> ·
-  <a href="./02-scientific-research-paper.md">Paper 2: Investigación Científica y Técnica (EN) →</a>
+  <a href="../README.md">← Resumen Ejecutivo y Tesis de Negocio</a> ·
+  <a href="./scientific-research-paper.md">Paper (EN) · Scientific Research →</a> ·
+  <a href="https://seb-glz22.github.io/mcp-snowflake/guide/">Abrir Guía Web Interactiva</a>
 </p>
