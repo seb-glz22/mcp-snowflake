@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Puente MCP · Guía Interactiva Zero-Black-Box</title>
-  <meta name="description" content="Guía web interactiva de ingeniería para entender, simular y replicar el puente MCP seguro entre Antigravity CLI (agy) y Snowflake, con minijuegos y constructores en vivo." />
+  <title>Puente MCP · Guía Visual Zero-Black-Box</title>
+  <meta name="description" content="Guía visual e interactiva para comprender sin cajas negras cómo conectar un agente de IA (agy) con Snowflake mediante MCP, cifrado RSA, aduana sqlglot y Cloudflare Code Mode." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
 <body>
   <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
 
-  <!-- Top Structural Bar with Direct Paper Access Buttons -->
+  <!-- Top Structural Bar with Direct Document Buttons -->
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#inicio" aria-label="Inicio de Puente MCP">
@@ -23,18 +23,17 @@
         </svg>
         <span class="brand-text">
           <strong>Puente MCP</strong>
-          <span class="brand-sub">Guía interactiva</span>
+          <span class="brand-sub">Guía visual Zero-Black-Box</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Secciones de la guía">
-        <a href="#puente-vivo">Puente</a>
-        <a href="#prueba-carga">Seguridad</a>
-        <a href="#aduana-sql">Aduana SQL</a>
-        <a href="#taller-hitos">6 Hitos</a>
-        <a href="#lab-sha256">SHA-256</a>
-        <a href="#code-mode">Code Mode</a>
-        <a href="#criterio">Criterio</a>
+      <nav class="main-nav" aria-label="Capítulos de la guía">
+        <a href="#puente">Puente</a>
+        <a href="#llaves">Llaves</a>
+        <a href="#aduana">Aduana</a>
+        <a href="#mapa">Mapa</a>
+        <a href="#caso-real">Caso real</a>
+        <a href="#horizonte">Futuro</a>
       </nav>
 
       <div class="header-actions" aria-label="Acceso directo a la documentación">
@@ -46,18 +45,23 @@
   </header>
 
   <main id="contenido-principal">
+
     <!-- =================================================================== -->
-    <!-- MODULE 1: HERO INTERACTIVE TRUSS BRIDGE DECK                        -->
+    <!-- CAPÍTULO 1: HERO + PUENTE ANIMADO (LA ANALOGÍA DEL ENCHUFE USB-C)   -->
     <!-- =================================================================== -->
     <section id="inicio" class="hero-deck">
       <div class="shell">
         <div class="hero-top">
           <div class="hero-copy">
-            <p class="spec-line">Síntesis interactiva · Documentación Zero-Black-Box · Ingeniería de puentes MCP sobre Snowflake</p>
-            <h1>Entiende el puente MCP probando cada pieza con tus manos</h1>
+            <p class="chapter-kicker">Lectura guiada · 5 minutos · Documentación Zero-Black-Box</p>
+            <h1>Cómo conectar un agente de IA a Snowflake sin cajas negras</h1>
             <p class="hero-lead">
-              Conectar un agente de IA (<code>agy</code>) con Snowflake no es magia negra: es ingeniería estructural.
-              Inspecciona los cuatro pilares, pon a prueba las llaves RSA, opera la aduana <code>sqlglot</code>, genera tu configuración y compara MCP clásico frente a Cloudflare Code Mode.
+              Hace diez años cada teléfono necesitaba su propio cargador incompatible; hoy el <strong>USB-C</strong> conecta casi todo con un solo estándar.
+              <strong>MCP (Model Context Protocol)</strong> hace exactamente eso para la inteligencia artificial: es un puente abierto entre tu asistente local (<code>agy</code>) y tus datos reales en <strong>Snowflake</strong>, con controles de seguridad que cualquier equipo de TI aprueba.
+            </p>
+            <p class="hero-sub">
+              Esta guía resume las ideas esenciales de forma visual. Donde quieras comandos exactos, tablas completas o primeros auxilios, encontrarás enlaces directos a la
+              <a class="hero-inline-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md" target="_blank" rel="noopener">Documentación Zero-Black-Box</a>.
             </p>
           </div>
 
@@ -68,30 +72,30 @@
               </svg>
               <span>Simular consulta en vivo</span>
             </button>
-            <a class="btn-steel" href="#taller-hitos">Ir al taller de 6 hitos</a>
+            <a class="btn-steel" href="#llaves">Empezar a leer</a>
           </div>
         </div>
 
-        <!-- Live Interactive Truss Bridge Workbench -->
-        <div id="puente-vivo" class="bridge-stage" aria-label="Diagrama interactivo del puente MCP">
+        <!-- Iconic Interactive Animated Truss Bridge -->
+        <div id="puente" class="bridge-stage" aria-label="Diagrama animado del puente MCP">
           <div class="bridge-hud">
             <div class="hud-item">
               <span class="hud-label">Estado del cruce</span>
-              <strong id="hud-status" class="hud-value">Listo para inspección</strong>
+              <strong id="hud-status" class="hud-value">Listo para recorrer</strong>
             </div>
             <div class="hud-item">
-              <span class="hud-label">Pilar activo</span>
+              <span class="hud-label">Pilar seleccionado</span>
               <strong id="hud-pillar" class="hud-value">1 · Asistente (agy)</strong>
             </div>
             <div class="hud-item">
-              <span class="hud-label">Política por defecto</span>
+              <span class="hud-label">Regla por defecto</span>
               <strong class="hud-value hud-mono">SOLO LECTURA · RAM-ONLY</strong>
             </div>
           </div>
 
           <div class="bridge-canvas-wrap">
             <svg id="bridge-svg" class="bridge-svg" viewBox="0 0 1080 310" role="img" aria-labelledby="bridge-svg-title">
-              <title id="bridge-svg-title">Puente estructural interactivo entre tu ordenador, el servidor MCP y Snowflake Cloud</title>
+              <title id="bridge-svg-title">Puente estructural animado entre tu ordenador, el servidor MCP y Snowflake Cloud</title>
               <defs>
                 <pattern id="blueprint-grid" width="24" height="24" patternUnits="userSpaceOnUse">
                   <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#262D3B" stroke-width="0.8" />
@@ -105,7 +109,7 @@
                 <rect x="20" y="196" width="150" height="90" rx="6" fill="#1C222D" stroke="#3B4558" stroke-width="1.5" />
                 <text x="95" y="232" text-anchor="middle" class="svg-anchor-title">TU EQUIPO</text>
                 <text x="95" y="252" text-anchor="middle" class="svg-anchor-sub">PowerShell + agy</text>
-                <text x="95" y="270" text-anchor="middle" class="svg-anchor-mono">localhost (stdio)</text>
+                <text x="95" y="270" text-anchor="middle" class="svg-anchor-mono">canal local stdio</text>
               </g>
 
               <g class="bridge-anchor">
@@ -165,13 +169,13 @@
               </g>
 
               <line x1="20" y1="286" x2="1060" y2="286" stroke="#2D3545" stroke-width="2" />
-              <text x="540" y="302" text-anchor="middle" class="svg-datum">Haz clic en cualquier pilar numerado del puente para abrir su ficha o pulsa «Simular consulta en vivo»</text>
+              <text x="540" y="302" text-anchor="middle" class="svg-datum">Haz clic en cualquier pilar para leer su analogía o pulsa «Simular consulta en vivo»</text>
             </svg>
           </div>
 
           <div id="packet-log" class="packet-log" aria-live="polite">
-            <span class="packet-tag">TELEMETRÍA</span>
-            <span id="packet-log-text">Pulsa «Simular consulta en vivo» para ver cómo viaja una pregunta en español hasta Snowflake y vuelve sin exponer contraseñas.</span>
+            <span class="packet-tag">RECORRIDO</span>
+            <span id="packet-log-text">Todo el sistema se reduce a cuatro piezas claras. Pulsa «Simular consulta en vivo» o toca cualquier pilar para abrirlo sin jerga.</span>
           </div>
 
           <div class="pillar-tabs" role="tablist" aria-label="Selector de los cuatro pilares">
@@ -189,7 +193,7 @@
             </button>
             <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar="3">
               <span class="tab-idx">04</span>
-              <span class="tab-title">Reglamento sqlglot</span>
+              <span class="tab-title">Aduana sqlglot</span>
             </button>
           </div>
 
@@ -199,157 +203,195 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 2: SECURITY STRESS LAB + RAM WHITEBOARD SIMULATOR            -->
+    <!-- CAPÍTULO 2: LECTURA + ESQUEMA ANATÓMICO — DOS LLAVES Y MEMORIA RAM  -->
     <!-- =================================================================== -->
-    <section id="prueba-carga" class="band band-paper">
+    <section id="llaves" class="band band-paper">
       <div class="shell">
         <div class="section-head-row">
           <div class="section-head">
-            <span class="section-tag">Laboratorio 01 · Por qué fabricamos llaves</span>
-            <h2>Prueba de carga de seguridad: ¿qué pasa si alguien roba una pieza?</h2>
-            <p class="section-intro">
-              Activa los interruptores para simular qué piezas podría conseguir un atacante y comprueba por qué hacen falta a la vez el archivo cifrado <code>rsa_key.p8</code> y tu passphrase en RAM.
-            </p>
+            <span class="section-tag">Idea clave 01 · Autenticación sin contraseñas</span>
+            <h2>¿Por qué fabricamos dos llaves RSA en vez de usar usuario y contraseña?</h2>
           </div>
           <a class="deep-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#23-por-qu%C3%A9-tenemos-que-fabricar-dos-llaves-rsa-en-vez-de-usar-usuario-y-contrase%C3%B1a" target="_blank" rel="noopener">
-            Profundizar · Sec. 2.3 (Zero-Black-Box)
+            Leer completo · Sec. 2.3 y 2.4
           </a>
         </div>
 
-        <div class="stress-layout">
-          <div class="rack-panel">
-            <div class="rack-header">
-              <h3>Piezas potencialmente expuestas</h3>
-              <button id="btn-reset-stress" class="btn-inline" type="button">Reiniciar prueba</button>
-            </div>
-            <p class="rack-hint">Marca una o varias casillas para probar la resistencia del diseño.</p>
+        <div class="editorial-split">
+          <!-- Left: Clear Reading Column -->
+          <div class="prose-col">
+            <p class="lead-para">
+              Una contraseña clásica es un <strong>secreto compartido</strong>: si la escribes dentro de un archivo para que tu agente se conecte solo, un simple descuido al subir el proyecto a GitHub le entrega la puerta abierta a cualquiera.
+            </p>
+            <p>
+              La <strong>criptografía asimétrica (RSA-2048)</strong> resuelve esto separando el acceso en tres piezas cotidianas que nunca se guardan juntas:
+            </p>
 
-            <div class="switch-list">
-              <label class="switch-row">
-                <input type="checkbox" class="breach-toggle" data-piece="github" />
-                <span class="switch-track" aria-hidden="true"></span>
-                <span class="switch-body">
-                  <strong>Repositorio público en GitHub</strong>
-                  <span>Todo el código, scripts y plantillas sanitizadas.</span>
-                </span>
-              </label>
+            <ol class="analogy-list">
+              <li>
+                <strong>El candado abierto (<code>rsa_key.pub</code>):</strong> es tu clave pública. Se la entregas a Snowflake para que la cuelgue en tu usuario técnico (<code>AGY_MCP_USER</code>). Aunque alguien la vea, con un candado abierto no puede entrar.
+              </li>
+              <li>
+                <strong>La llave en una caja fuerte (<code>rsa_key.p8</code>):</strong> es tu clave privada. Jamás sale de tu ordenador y además vive cifrada dentro de un archivo bloqueado con una frase secreta (<em>passphrase</em>).
+              </li>
+              <li>
+                <strong>La pizarra borrable (memoria RAM):</strong> el <strong>disco duro</strong> es un archivador donde todo perdura; la <strong>RAM</strong> es la pizarra de una sala que se borra al cerrar la puerta. Por eso tecleas tu passphrase solo en RAM al iniciar PowerShell y nunca la escribes en un archivo.
+              </li>
+            </ol>
 
-              <label class="switch-row">
-                <input type="checkbox" class="breach-toggle" data-piece="mcp_json" />
-                <span class="switch-track" aria-hidden="true"></span>
-                <span class="switch-body">
-                  <strong>Archivo local <code>mcp_config.json</code></strong>
-                  <span>Declara rutas y argumentos de <code>snowflake-labs-mcp</code>.</span>
-                </span>
-              </label>
-
-              <label class="switch-row">
-                <input type="checkbox" class="breach-toggle" data-piece="pub_key" />
-                <span class="switch-track" aria-hidden="true"></span>
-                <span class="switch-body">
-                  <strong>Clave pública (<code>rsa_key.pub</code>)</strong>
-                  <span>El «candado abierto» registrado en Snowflake.</span>
-                </span>
-              </label>
-
-              <label class="switch-row">
-                <input type="checkbox" class="breach-toggle" data-piece="priv_key" />
-                <span class="switch-track" aria-hidden="true"></span>
-                <span class="switch-body">
-                  <strong>Clave privada cifrada (<code>rsa_key.p8</code>)</strong>
-                  <span>La «llave» guardada dentro de su cajita AES-256-CBC.</span>
-                </span>
-              </label>
-
-              <label class="switch-row">
-                <input type="checkbox" class="breach-toggle" data-piece="passphrase" />
-                <span class="switch-track" aria-hidden="true"></span>
-                <span class="switch-body">
-                  <strong>Passphrase en memoria RAM</strong>
-                  <span>El PIN secreto que solo tecleas al iniciar PowerShell.</span>
-                </span>
-              </label>
+            <div class="editorial-callout">
+              <p><strong>Regla de oro del doble factor:</strong> para entrar a Snowflake hacen falta a la vez <em>algo que tienes</em> (el archivo cifrado <code>rsa_key.p8</code>) y <em>algo que sabes</em> (la passphrase viva en la misma ventana de PowerShell).</p>
+              <a class="inline-deep-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#24-qu%C3%A9-es-la-memoria-ram-y-por-qu%C3%A9-importa-tanto-la-misma-ventana-de-powershell" target="_blank" rel="noopener">Por qué importa la misma ventana (Sec. 2.4)</a>
             </div>
           </div>
 
-          <div class="verdict-panel">
-            <div id="stress-banner" class="stress-banner is-safe">
-              <div class="stress-indicator">
-                <span class="stress-light" aria-hidden="true"></span>
-                <strong id="stress-title">PUENTE SEGURO · ACCESO BLOQUEADO</strong>
-              </div>
-              <span id="stress-code" class="stress-code">INTEGRIDAD 100%</span>
+          <!-- Right: Bespoke Architectural Blueprint SVG with 3 Visual Inspection Scenarios -->
+          <figure class="blueprint-figure">
+            <div class="figure-head">
+              <strong>Anatomía del acceso sin contraseñas</strong>
+              <span>Esquema de los dos factores</span>
             </div>
 
-            <div class="gauge-block">
-              <div class="gauge-labels">
-                <span>Nivel de riesgo efectivo</span>
-                <strong id="gauge-pct" class="mono">0 %</strong>
-              </div>
-              <div class="gauge-rail" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gauge-bar-wrap">
-                <div id="gauge-fill" class="gauge-fill" style="width: 6%;"></div>
-              </div>
-            </div>
+            <svg id="crypto-svg" class="diagram-svg" viewBox="0 0 540 390" role="img" aria-labelledby="crypto-svg-title">
+              <title id="crypto-svg-title">Diagrama comparativo de clave pública, clave privada cifrada y passphrase volátil en RAM</title>
+              <rect x="0" y="0" width="540" height="390" rx="8" fill="#14171D" />
 
-            <p id="stress-explanation" class="stress-explanation"></p>
+              <!-- Zone 1: Local PC -->
+              <rect x="16" y="16" width="508" height="196" rx="8" fill="#1B212C" stroke="#313B4E" stroke-width="1.4" />
+              <text x="32" y="39" class="d-zone-label">TU ORDENADOR (NADA SE SUBE A GITHUB)</text>
 
-            <div class="factor-cards">
-              <div id="factor-have" class="factor-card">
-                <span class="factor-tag">Factor 1 · Algo que tienes</span>
-                <strong>Archivo <code>rsa_key.p8</code></strong>
-                <span class="factor-state">Protegido</span>
-              </div>
-              <div id="factor-know" class="factor-card">
-                <span class="factor-tag">Factor 2 · Algo que sabes</span>
-                <strong>Passphrase en RAM</strong>
-                <span class="factor-state">Protegido</span>
-              </div>
-            </div>
+              <!-- Disk box -->
+              <g id="node-p8" class="svg-state-node">
+                <rect x="32" y="54" width="224" height="140" rx="6" fill="#14171D" stroke="#475266" stroke-width="1.6" class="state-border" />
+                <text x="48" y="77" class="d-mono-tag">DISCO DURO · ARCHIVADOR</text>
+                <!-- Safe + Key icon -->
+                <g transform="translate(48, 92)">
+                  <rect x="0" y="0" width="32" height="28" rx="4" fill="none" stroke="#FFC700" stroke-width="2" />
+                  <circle cx="16" cy="14" r="5" fill="none" stroke="#FFC700" stroke-width="2" />
+                  <line x1="21" y1="14" x2="26" y2="14" stroke="#FFC700" stroke-width="2" />
+                </g>
+                <text x="92" y="106" class="d-node-title">rsa_key.p8</text>
+                <text x="92" y="123" class="d-node-sub">Llave privada cifrada</text>
+                <text x="48" y="154" class="d-node-body">Sin el PIN es ruido</text>
+                <text x="48" y="170" class="d-node-body">ilegible (AES-256).</text>
+                <text x="48" y="185" class="d-factor-tag">FACTOR 1 · ALGO QUE TIENES</text>
+              </g>
 
-            <div class="ram-bench">
-              <div class="ram-bench-head">
-                <div class="ram-title-row">
-                  <h4>Mini-simulador de memoria RAM (pizarra borrable)</h4>
-                  <a class="inline-deep-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#24-qu%C3%A9-es-la-memoria-ram-y-por-qu%C3%A9-importa-tanto-la-misma-ventana-de-powershell" target="_blank" rel="noopener">Leer Sec. 2.4</a>
-                </div>
-                <div class="ram-actions">
-                  <button class="ram-btn is-active" type="button" data-ram="same">Lanzar en misma consola</button>
-                  <button class="ram-btn" type="button" data-ram="other">Abrir otra consola</button>
-                  <button class="ram-btn" type="button" data-ram="close">Cerrar sesión</button>
-                </div>
-              </div>
-              <div id="ram-output" class="ram-output"></div>
+              <!-- Plus sign -->
+              <circle cx="270" cy="124" r="13" fill="#252D3D" stroke="#FFC700" stroke-width="1.4" />
+              <text x="270" y="129" text-anchor="middle" fill="#FFC700" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700">+</text>
+
+              <!-- RAM box -->
+              <g id="node-ram" class="svg-state-node">
+                <rect x="284" y="54" width="224" height="140" rx="6" fill="#14171D" stroke="#475266" stroke-width="1.6" class="state-border" />
+                <text x="300" y="77" class="d-mono-tag">MEMORIA RAM · PIZARRA</text>
+                <!-- Whiteboard / Lightning icon -->
+                <g transform="translate(300, 92)">
+                  <rect x="0" y="0" width="32" height="24" rx="3" fill="none" stroke="#38BDF8" stroke-width="2" />
+                  <path d="M18 5 L12 13 H17 L14 20 L21 11 H16 Z" fill="#38BDF8" />
+                </g>
+                <text x="344" y="106" class="d-node-title">Passphrase</text>
+                <text x="344" y="123" class="d-node-sub">PIN solo en esta sesión</text>
+                <text x="300" y="154" class="d-node-body">Al cerrar PowerShell</text>
+                <text x="300" y="170" class="d-node-body">se borra por completo.</text>
+                <text x="300" y="185" class="d-factor-tag">FACTOR 2 · ALGO QUE SABES</text>
+              </g>
+
+              <!-- Flow arrow down -->
+              <line x1="270" y1="212" x2="270" y2="270" stroke="#FFC700" stroke-width="2.4" stroke-dasharray="5 4" />
+              <polygon points="263,266 277,266 270,278" fill="#FFC700" />
+              <g id="node-jwt" class="svg-state-node">
+                <rect x="130" y="226" width="280" height="32" rx="16" fill="#202634" stroke="#FFC700" stroke-width="1.4" class="state-border" />
+                <text x="270" y="246" text-anchor="middle" class="d-jwt-pill">Firma pase temporal JWT (caduca en minutos)</text>
+              </g>
+
+              <!-- Zone 2: Snowflake Cloud -->
+              <g id="node-lock" class="svg-state-node">
+                <rect x="16" y="282" width="508" height="92" rx="8" fill="#1B212C" stroke="#0F9D58" stroke-width="1.6" class="state-border" />
+                <!-- Open padlock icon -->
+                <g transform="translate(36, 306)">
+                  <path d="M8 14 V9 C8 4.5 11.5 1 16 1 C20.5 1 24 4.5 24 9" fill="none" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round" />
+                  <rect x="4" y="14" width="24" height="20" rx="4" fill="none" stroke="#2DD4BF" stroke-width="2.2" />
+                  <circle cx="16" cy="24" r="2.5" fill="#2DD4BF" />
+                </g>
+                <text x="80" y="314" class="d-zone-label">SNOWFLAKE CLOUD · USUARIO AGY_MCP_USER</text>
+                <text x="80" y="336" class="d-node-title">Candado abierto (rsa_key.pub)</text>
+                <text x="80" y="356" class="d-node-body">Verifica la firma matemática del JWT sin recibir jamás tu contraseña ni tu llave privada.</text>
+              </g>
+            </svg>
+
+            <!-- Light 3-scenario visual highlight (replaces noisy 5-switch dashboard) -->
+            <div class="scenario-strip" role="group" aria-label="Comprobar escenarios de seguridad en el esquema">
+              <button class="scen-pill is-active" type="button" data-scen="github">¿Si ven GitHub y rsa_key.pub?</button>
+              <button class="scen-pill" type="button" data-scen="p8">¿Si copian solo rsa_key.p8?</button>
+              <button class="scen-pill" type="button" data-scen="both">¿Si obtienen llave + PIN?</button>
             </div>
-          </div>
+            <figcaption id="crypto-verdict" class="figure-verdict is-safe"></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 3: MINI-GAME 1 — SQLGLOT BRIDGE CUSTOMS INSPECTOR            -->
+    <!-- CAPÍTULO 3: REGLAMENTO DEL MUSEO + MINIJUEGO 1 (ADUANA SQLGLOT)     -->
     <!-- =================================================================== -->
-    <section id="aduana-sql" class="band band-steel">
+    <section id="aduana" class="band band-steel">
       <div class="shell">
         <div class="section-head-row">
           <div class="section-head head-dark">
-            <span class="section-tag">Minijuego 01 · Guardrails AST</span>
-            <h2>Aduana del puente: ponte en las botas del inspector <code>sqlglot</code></h2>
+            <span class="section-tag">Idea clave 02 · Doble barrera de solo lectura</span>
+            <h2>El reglamento del museo: por qué el agente no puede borrar tus datos</h2>
             <p class="section-intro">
-              Tu puente está en modo <strong>solo lectura estricto</strong> (<code>Create: false</code>, <code>Unknown: false</code>).
-              Decide si cada consulta cruza el puente hacia Snowflake o queda frenada en tu PC.
+              Un pase de visitante en un museo te deja recorrer salas y tomar notas, pero te impide tocar o retirar cuadros.
+              Aquí ocurre lo mismo con <strong>dos filtros independientes</strong>: el primero revisa la gramática SQL en tu propio PC (<code>sqlglot</code>) antes de que nada salga a internet; el segundo es el rol de solo lectura dentro de Snowflake (<code>RBAC</code>).
             </p>
           </div>
           <a class="deep-link is-dark" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#25-qu%C3%A9-hace-el-archivo-yaml-de-reglas-sqlglot-y-por-qu%C3%A9-se-suma-al-rbac-de-snowflake" target="_blank" rel="noopener">
-            Profundizar · Sec. 2.5 (Zero-Black-Box)
+            Leer completo · Sec. 2.5
           </a>
         </div>
 
-        <div class="game-grid">
+        <div class="aduana-spread">
+          <!-- Left: Readable Visual Reference Plate (Learn first!) -->
+          <div class="rules-plate">
+            <h3>Cómo lee tu archivo <code>readonly.yaml</code> cada consulta</h3>
+            <p class="rules-intro">
+              Antes de cruzar el puente, <code>snowflake-labs-mcp</code> descompone la frase SQL en su verbo principal. Si el verbo no está en la lista verde, la barrera baja al instante.
+            </p>
+
+            <div class="rule-columns">
+              <div class="rule-box is-allow">
+                <span class="rule-badge">CRUZA EL PUENTE</span>
+                <ul>
+                  <li><strong><code>SELECT</code></strong> — Leer y analizar tablas</li>
+                  <li><strong><code>SHOW</code> / <code>DESCRIBE</code></strong> — Ver qué tablas y columnas existen</li>
+                  <li><strong><code>USE</code></strong> — Elegir base de datos o esquema</li>
+                </ul>
+              </div>
+              <div class="rule-box is-block">
+                <span class="rule-badge">SE FRENA EN TU PC</span>
+                <ul>
+                  <li><strong><code>DROP</code> / <code>DELETE</code></strong> — Borrar tablas o filas</li>
+                  <li><strong><code>UPDATE</code> / <code>ALTER</code></strong> — Modificar datos o estructuras</li>
+                  <li><strong><code>CREATE</code> / <code>Unknown</code></strong> — Crear objetos o comandos no reconocidos</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rules-note">
+              <strong>¿Por qué importa esto en negocio?</strong> Incluso si un prompt es ambiguo o el modelo alucina, la aduana local bloquea cualquier operación destructiva antes de tocar la nube.
+            </div>
+          </div>
+
+          <!-- Right: Earned Mini-Game #1 (Streamlined 5 sharp real cases) -->
           <div class="game-console">
             <div class="game-topbar">
-              <div class="game-progress">
-                <span>Caso <strong id="game-step">1</strong> de <strong id="game-total">6</strong></span>
-                <div class="game-dots" id="game-dots" aria-hidden="true"></div>
+              <div>
+                <span class="game-kicker">Minijuego · Pon a prueba tu criterio</span>
+                <div class="game-progress">
+                  <span>Caso <strong id="game-step">1</strong> de <strong id="game-total">5</strong></span>
+                  <div class="game-dots" id="game-dots" aria-hidden="true"></div>
+                </div>
               </div>
               <div class="game-score">Aciertos: <strong id="game-score-val">0</strong></div>
             </div>
@@ -358,13 +400,13 @@
               <div class="gate-pillar"><span>PC · agy</span></div>
               <div class="gate-arm-wrap">
                 <div class="gate-arm"></div>
-                <span id="gate-label" class="gate-label">INSPECCIONANDO SENTENCIA</span>
+                <span id="gate-label" class="gate-label">INSPECCIONANDO VERBO SQL</span>
               </div>
               <div class="gate-pillar"><span>Snowflake</span></div>
             </div>
 
             <div class="query-ticket">
-              <span class="ticket-kicker" id="game-context">Petición entrante del agente</span>
+              <span class="ticket-kicker" id="game-context">Petición entrante</span>
               <pre class="ticket-sql"><code id="game-sql"></code></pre>
             </div>
 
@@ -380,317 +422,318 @@
                   <line x1="5" y1="5" x2="15" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
                   <line x1="15" y1="5" x2="5" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
                 </svg>
-                <span>Bloquear en aduana</span>
+                <span>Frenar en aduana</span>
               </button>
             </div>
 
             <div id="game-feedback" class="game-feedback" aria-live="polite" hidden>
               <strong id="fb-title"></strong>
               <p id="fb-body"></p>
-              <button id="btn-next-case" class="btn-signal btn-sm" type="button">Siguiente consulta</button>
+              <button id="btn-next-case" class="btn-signal btn-sm" type="button">Siguiente caso</button>
             </div>
           </div>
-
-          <aside class="sandbox-panel">
-            <h3>Prueba tu propia consulta SQL</h3>
-            <p class="sandbox-desc">
-              Alterna el modo YAML y escribe o elige una consulta para ver cómo la clasifica <code>sqlglot</code> localmente.
-            </p>
-
-            <div class="policy-toggle" role="group" aria-label="Modo de política YAML">
-              <button class="policy-btn is-active" type="button" data-policy="readonly">readonly.yaml (por defecto)</button>
-              <button class="policy-btn" type="button" data-policy="ddl">controlled_ddl.yaml (Create=true)</button>
-            </div>
-
-            <label class="field-label" for="custom-sql-input">Sentencia SQL a inspeccionar</label>
-            <textarea id="custom-sql-input" class="sql-input" rows="3" spellcheck="false">SELECT CURRENT_USER(), CURRENT_ROLE();</textarea>
-
-            <div class="chip-row" aria-label="Ejemplos rápidos">
-              <button class="sql-chip" type="button" data-sql="SELECT * FROM CITIES LIMIT 5;">SELECT</button>
-              <button class="sql-chip" type="button" data-sql="CREATE TABLE T_TEST (ID INT);">CREATE</button>
-              <button class="sql-chip" type="button" data-sql="DROP TABLE CITIES;">DROP</button>
-              <button class="sql-chip" type="button" data-sql="LIST @STG_S3_CITIES_SYNC;">LIST (Unknown)</button>
-            </div>
-
-            <div id="sandbox-result" class="sandbox-result" aria-live="polite"></div>
-          </aside>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 4: 6-MILESTONE INTERACTIVE WORKSHOP & CONFIG BUILDER         -->
+    <!-- CAPÍTULO 4: MAPA VISUAL DEL MONTAJE EN 6 ESTACIONES (ZERO CODE WALL)-->
     <!-- =================================================================== -->
-    <section id="taller-hitos" class="band band-paper">
+    <section id="mapa" class="band band-paper">
       <div class="shell">
         <div class="section-head-row">
           <div class="section-head">
-            <span class="section-tag">Taller práctico · Parte 2</span>
-            <h2>Construye tu puente en 6 hitos (con generador seguro de configuración)</h2>
+            <span class="section-tag">Mapa de obra · Visión completa sin memorizar comandos</span>
+            <h2>Cómo se arma el puente de principio a fin en 6 estaciones</h2>
             <p class="section-intro">
-              Marca cada hito conforme completes su checkpoint en tu equipo (tu progreso se guarda automáticamente en este navegador) y usa el constructor de la derecha para armar tu <code>mcp_config.json</code> sin fallos de sintaxis ni del error <code>JWT 250001</code>.
+              Antes de ejecutar un solo comando, conviene ver el plano completo. Cada estación tiene un propósito claro y una señal visible para comprobar que salió bien antes de avanzar.
             </p>
           </div>
           <a class="deep-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#4-recorrido-guiado-en-6-hitos-verificables-paso-a-paso-sin-copiar-a-ciegas" target="_blank" rel="noopener">
-            Guía completa · Sec. 4 (Zero-Black-Box)
+            Abrir comandos exactos · Sec. 4
           </a>
         </div>
 
-        <div class="workshop-grid">
-          <!-- Left: 6 Interactive Checkable Milestones -->
-          <div class="milestones-col">
-            <div class="progress-header">
-              <div>
-                <strong>Progreso de tu montaje</strong>
-                <span id="ms-count" class="mono">0 / 6 hitos verificados</span>
-              </div>
-              <button id="btn-reset-ms" class="btn-inline" type="button">Reiniciar avance</button>
-            </div>
-            <div class="gauge-rail ms-rail" aria-hidden="true">
-              <div id="ms-fill" class="gauge-fill" style="width: 0%;"></div>
-            </div>
+        <!-- Illustrated 6-Station Blueprint Map SVG -->
+        <div class="map-frame">
+          <svg class="diagram-svg" viewBox="0 0 1080 288" role="img" aria-labelledby="roadmap-svg-title">
+            <title id="roadmap-svg-title">Mapa visual en seis estaciones para construir el puente MCP con Snowflake</title>
+            <rect x="0" y="0" width="1080" height="288" rx="8" fill="#14171D" />
 
-            <div id="milestones-list" class="milestones-list"></div>
-          </div>
+            <!-- Clean card-to-card connectors (01->02->03->04->05->06) -->
+            <g stroke="#FFC700" stroke-width="2.6" stroke-dasharray="6 4" fill="none">
+              <line x1="344" y1="78" x2="378" y2="78" />
+              <line x1="694" y1="78" x2="728" y2="78" />
+              <line x1="890" y1="130" x2="890" y2="152" />
+              <line x1="736" y1="210" x2="702" y2="210" />
+              <line x1="386" y1="210" x2="352" y2="210" />
+            </g>
+            <!-- Direction arrowheads -->
+            <polygon points="374,72 385,78 374,84" fill="#FFC700" />
+            <polygon points="724,72 735,78 724,84" fill="#FFC700" />
+            <polygon points="884,147 896,147 890,157" fill="#FFC700" />
+            <polygon points="706,204 695,210 706,216" fill="#FFC700" />
+            <polygon points="356,204 345,210 356,216" fill="#FFC700" />
 
-          <!-- Right: Live mcp_config.json Builder + JWT 250001 Uppercase Detector -->
-          <aside class="builder-panel">
-            <h3>Constructor de <code>mcp_config.json</code> (100 % local)</h3>
-            <p class="builder-note">
-              Rellena tus nombres reales de entorno — nada sale de tu navegador — y copia el archivo exacto listo para <code>~/.gemini/config/mcp_config.json</code>.
+            <!-- Station 1 -->
+            <g transform="translate(36, 26)">
+              <rect width="308" height="104" rx="8" fill="#1D2330" stroke="#3B4558" stroke-width="1.5" />
+              <rect x="14" y="14" width="32" height="22" rx="4" fill="#FFC700" />
+              <text x="30" y="29" text-anchor="middle" class="rm-num">01</text>
+              <text x="56" y="30" class="rm-title">Preparar el taller</text>
+              <text x="14" y="58" class="rm-body">Clonar el repositorio e instalar</text>
+              <text x="14" y="75" class="rm-body">las librerías verificadas de Python.</text>
+              <text x="14" y="93" class="rm-meta">Toolkit: stack/requirements.txt</text>
+            </g>
+
+            <!-- Station 2 -->
+            <g transform="translate(386, 26)">
+              <rect width="308" height="104" rx="8" fill="#1D2330" stroke="#3B4558" stroke-width="1.5" />
+              <rect x="14" y="14" width="32" height="22" rx="4" fill="#FFC700" />
+              <text x="30" y="29" text-anchor="middle" class="rm-num">02</text>
+              <text x="56" y="30" class="rm-title">Fabricar par RSA-2048</text>
+              <text x="14" y="58" class="rm-body">Generar tu candado (.pub) y tu llave</text>
+              <text x="14" y="75" class="rm-body">cifrada (.p8) fuera del repositorio Git.</text>
+              <text x="14" y="93" class="rm-meta">Script: make_keys.py (sin OpenSSL)</text>
+            </g>
+
+            <!-- Station 3 -->
+            <g transform="translate(736, 26)">
+              <rect width="308" height="104" rx="8" fill="#1D2330" stroke="#FFC700" stroke-width="1.8" />
+              <rect x="14" y="14" width="32" height="22" rx="4" fill="#FFC700" />
+              <text x="30" y="29" text-anchor="middle" class="rm-num">03</text>
+              <text x="56" y="30" class="rm-title">Colgar candado en Snowflake</text>
+              <text x="14" y="58" class="rm-body">Crear usuario AGY_MCP_USER en</text>
+              <text x="14" y="75" class="rm-body">MAYÚSCULAS con rol solo lectura.</text>
+              <text x="14" y="93" class="rm-meta">Evita el error real JWT 250001</text>
+            </g>
+
+            <!-- Station 4 (Right to left on row 2 for clean snake reading) -->
+            <g transform="translate(736, 158)">
+              <rect width="308" height="104" rx="8" fill="#1D2330" stroke="#3B4558" stroke-width="1.5" />
+              <rect x="14" y="14" width="32" height="22" rx="4" fill="#FFC700" />
+              <text x="30" y="29" text-anchor="middle" class="rm-num">04</text>
+              <text x="56" y="30" class="rm-title">Instalar aduana y plano</text>
+              <text x="14" y="58" class="rm-body">Copiar readonly.yaml y registrar la</text>
+              <text x="14" y="75" class="rm-body">ruta del servidor en mcp_config.json.</text>
+              <text x="14" y="93" class="rm-meta">0 contraseñas guardadas en disco</text>
+            </g>
+
+            <!-- Station 5 -->
+            <g transform="translate(386, 158)">
+              <rect width="308" height="104" rx="8" fill="#1D2330" stroke="#3B4558" stroke-width="1.5" />
+              <rect x="14" y="14" width="32" height="22" rx="4" fill="#FFC700" />
+              <text x="30" y="29" text-anchor="middle" class="rm-num">05</text>
+              <text x="56" y="30" class="rm-title">Cargar PIN solo en RAM</text>
+              <text x="14" y="58" class="rm-body">Lanzar start_agy_mcp.ps1 para abrir</text>
+              <text x="14" y="75" class="rm-body">agy desde esa misma consola.</text>
+              <text x="14" y="93" class="rm-meta">Señal OK: ENV_SET=True</text>
+            </g>
+
+            <!-- Station 6 -->
+            <g transform="translate(36, 158)">
+              <rect width="308" height="104" rx="8" fill="#1D2330" stroke="#0F9D58" stroke-width="1.8" />
+              <rect x="14" y="14" width="32" height="22" rx="4" fill="#0F9D58" />
+              <text x="30" y="29" text-anchor="middle" class="rm-num is-light">06</text>
+              <text x="56" y="30" class="rm-title">Probar y cerrar con candado</text>
+              <text x="14" y="58" class="rm-body">Ejecutar consulta de prueba y al acabar</text>
+              <text x="14" y="75" class="rm-body">limpiar RAM + desactivar servidor.</text>
+              <text x="14" y="93" class="rm-meta">FinOps: 0 créditos ociosos</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Highlight of the #1 Real Discovery without dumping raw code -->
+        <div class="incident-strip">
+          <div class="incident-badge">HALLAZGO REAL</div>
+          <div class="incident-copy">
+            <strong>¿Por qué subrayamos la Estación 03 en amarillo?</strong>
+            <p>
+              Al probar esto en vivo nos topamos con el error <code>250001 (JWT token is invalid)</code>: el conector de Python convierte siempre el nombre del usuario a <strong>MAYÚSCULAS</strong> al firmar el pase temporal. Si creas tu usuario técnico en minúsculas con comillas, Snowflake rechaza la firma; creándolo como <code>AGY_MCP_USER</code> funciona a la primera.
             </p>
-
-            <div class="form-grid">
-              <div>
-                <label class="form-label" for="cfg-win-user">Usuario de Windows</label>
-                <input id="cfg-win-user" class="form-input" type="text" value="tu_usuario" autocomplete="off" />
-              </div>
-              <div>
-                <label class="form-label" for="cfg-account">Cuenta Snowflake (ORG-ACCOUNT)</label>
-                <input id="cfg-account" class="form-input" type="text" value="MIORG-MICUENTA" autocomplete="off" />
-              </div>
-              <div>
-                <label class="form-label" for="cfg-sf-user">Usuario técnico Snowflake</label>
-                <input id="cfg-sf-user" class="form-input" type="text" value="AGY_MCP_USER" autocomplete="off" />
-              </div>
-              <div>
-                <label class="form-label" for="cfg-role">Rol de mínimo privilegio</label>
-                <input id="cfg-role" class="form-input" type="text" value="ROLE_MCP_ANALYST_RO" autocomplete="off" />
-              </div>
-            </div>
-
-            <!-- Live Incident #1 (JWT 250001) Guard Alert -->
-            <div id="jwt-case-alert" class="jwt-alert" aria-live="polite" hidden>
-              <div>
-                <strong>Alerta Incidente #1 (JWT 250001 detectado)</strong>
-                <p>El conector Python normaliza siempre el usuario a MAYÚSCULAS al firmar el JWT. Si lo creaste con minúsculas, Snowflake rechazará la conexión.</p>
-              </div>
-              <button id="btn-fix-upper" class="btn-signal btn-sm" type="button">Convertir a MAYÚSCULAS</button>
-            </div>
-
-            <div class="code-box-head">
-              <span class="mono">~/.gemini/config/mcp_config.json</span>
-              <button id="btn-copy-cfg" class="btn-inline" type="button">Copiar JSON</button>
-            </div>
-            <pre class="code-preview"><code id="cfg-preview"></code></pre>
-
-            <div class="builder-foot">
-              <span>Cero secretos incluidos: la passphrase se solicita solo en RAM con <code>start_agy_mcp.ps1</code>.</span>
-            </div>
-          </aside>
+          </div>
+          <a class="inline-deep-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#6-gu%C3%ADa-de-primeros-auxilios-errores-reales-traducidos-a-lenguaje-humano" target="_blank" rel="noopener">Ver 6 errores reales (Sec. 6)</a>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 5: MINI-GAME 2 — REAL SHA-256 DUAL-HASH PIPELINE LAB         -->
+    <!-- CAPÍTULO 5: EL CASO REAL CITIES (EMBUDO DE 3 FILTROS + LF VS CRLF)  -->
     <!-- =================================================================== -->
-    <section id="lab-sha256" class="band band-steel">
+    <section id="caso-real" class="band band-steel">
       <div class="shell">
         <div class="section-head-row">
           <div class="section-head head-dark">
-            <span class="section-tag">Minijuego 02 · Caso real Snowflake ↔ S3</span>
-            <h2>Laboratorio SHA-256: cómo atrapamos copias duplicadas con 0 bytes leídos en S3</h2>
+            <span class="section-tag">Evidencia real · Pipeline Snowflake ↔ Amazon S3</span>
+            <h2>148.071 ciudades, 0 bytes escaneados en S3 y la trampa de las dos tipografías</h2>
             <p class="section-intro">
-              Experimenta en vivo con los <strong>3 filtros reales</strong> del caso práctico <em>Cities</em> (148.071 ciudades).
-              Cambia el nombre del archivo, alterna saltos de línea <code>LF</code> frente a <code>CRLF</code> o daña una columna y observa las huellas <code>SHA-256</code> reales calculadas al vuelo.
+              Validamos el puente sobre un caso real con <strong>148.071 ciudades de 192 países</strong>. El reto de negocio era claro: impedir que archivos rotos o duplicados contaminaran Amazon S3 <em>sin pagar por releer ficheros gigantes cada vez</em>.
             </p>
           </div>
           <a class="deep-link is-dark" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#5-el-caso-real-de-este-proyecto-explicado-en-espa%C3%B1ol-claro-snowflake--s3" target="_blank" rel="noopener">
-            Profundizar · Sec. 5 (Zero-Black-Box)
+            Leer historia completa · Sec. 5
           </a>
         </div>
 
-        <div class="sha-grid">
-          <!-- Controls Column -->
-          <div class="sha-controls">
-            <h3>Configura el envío candidato</h3>
-            <p class="sandbox-desc">
-              El catálogo ya tiene registrada una exportación previa: <code>test-agy-1.csv</code> en formato <code>LF</code> con 5 ciudades válidas.
+        <!-- Short Readable Analogy Row -->
+        <div class="story-pair">
+          <div class="story-card">
+            <h3>1. Mirar la etiqueta, no vaciar la caja</h3>
+            <p>
+              Antes de exportar nada, Snowflake revisa únicamente los <strong>metadatos</strong> (el índice de las 11 columnas reglamentarias). Si falta una columna o sobra una corrupta, detiene el envío al instante con <strong>0 bytes leídos en S3</strong>.
             </p>
+          </div>
+          <div class="story-card">
+            <h3>2. La misma novela en dos tipografías</h3>
+            <p>
+              Un archivo exportado en formato Mac/Linux (<code>LF</code>) y otro con los <em>mismos datos</em> en formato Windows (<code>CRLF</code>) tienen bytes distintos —como imprimir la misma novela en otra letra—, pero <strong>la historia es idéntica</strong>. Por eso combinamos dos huellas digitales <code>SHA-256</code>: una física y otra lógica.
+            </p>
+          </div>
+        </div>
 
-            <div class="preset-row" aria-label="Escenarios preconfigurados del caso real">
-              <button class="sql-chip" type="button" data-sha-preset="collision">Prueba 1B · Mismo archivo</button>
-              <button class="sql-chip" type="button" data-sha-preset="crlf">Prueba 2 · Mismos datos en CRLF</button>
-              <button class="sql-chip" type="button" data-sha-preset="schema">Prueba 3 · Esquema dañado</button>
-              <button class="sql-chip" type="button" data-sha-preset="clean">Envío nuevo válido</button>
-            </div>
-
-            <div class="sha-field">
-              <label class="field-label" for="sha-filename">Nombre del fichero destino en S3</label>
-              <input id="sha-filename" class="sql-input sha-text-input" type="text" value="test-agy-2.csv" />
-            </div>
-
-            <div class="sha-field">
-              <span class="field-label">Formato de salto de línea (codificación física)</span>
-              <div class="policy-toggle">
-                <button class="sha-eol-btn" type="button" data-eol="LF">Estándar LF (\n)</button>
-                <button class="sha-eol-btn is-active" type="button" data-eol="CRLF">Windows CRLF (\r\n)</button>
-              </div>
-            </div>
-
-            <div class="sha-toggles">
-              <label class="dark-check">
-                <input id="sha-corrupt-schema" type="checkbox" />
-                <span>Simular esquema corrupto (quitar <code>STATE_CODE</code>, añadir <code>ERROR</code>)</span>
-              </label>
-              <label class="dark-check">
-                <input id="sha-new-data" type="checkbox" />
-                <span>Cambiar una fila real (sustituir ciudad <code>Springfield</code> por <code>Bilbao</code>)</span>
-              </label>
+        <!-- Bespoke Animated 3-Gate Filtration Funnel SVG -->
+        <div class="funnel-stage">
+          <div class="funnel-top">
+            <span class="funnel-kicker">Experimento visual · Observa qué filtro atrapa cada envío</span>
+            <div class="funnel-pills" role="group" aria-label="Elegir escenario del caso Cities">
+              <button class="funnel-pill" type="button" data-funnel="schema">1. Esquema dañado</button>
+              <button class="funnel-pill is-active" type="button" data-funnel="crlf">2. Mismos datos en CRLF (el truco)</button>
+              <button class="funnel-pill" type="button" data-funnel="clean">3. Envío nuevo válido</button>
             </div>
           </div>
 
-          <!-- Live 3-Filter Pipeline Output -->
-          <div class="sha-output">
-            <div id="sha-verdict" class="sha-verdict is-blocked">
-              <strong id="sha-verdict-title">BLOQUEADO · PREVENCION_REDUNDANCIA</strong>
-              <span id="sha-verdict-sub">Correo de alerta enviado · Archivo NO copiado a S3</span>
-            </div>
+          <div class="funnel-svg-wrap">
+            <svg id="funnel-svg" class="diagram-svg" viewBox="0 0 1080 236" role="img" aria-labelledby="funnel-svg-title">
+              <title id="funnel-svg-title">Embudo visual de tres filtros de calidad y deduplicación entre Snowflake y Amazon S3</title>
+              <rect x="0" y="0" width="1080" height="236" rx="8" fill="#0F1218" />
 
-            <div class="filter-stages">
-              <div id="stage-f0" class="f-stage">
-                <span class="f-num">Filtro 0</span>
-                <div>
-                  <strong>Contrato de 11 columnas (metadatos)</strong>
-                  <p id="stage-f0-msg"></p>
-                </div>
-                <span id="stage-f0-badge" class="f-badge">OK</span>
-              </div>
+              <!-- Connector lines -->
+              <line id="fl-0" x1="176" y1="114" x2="226" y2="114" stroke="#475266" stroke-width="3" />
+              <line id="fl-1" x1="418" y1="114" x2="468" y2="114" stroke="#475266" stroke-width="3" />
+              <line id="fl-2" x1="660" y1="114" x2="710" y2="114" stroke="#475266" stroke-width="3" />
+              <line id="fl-3" x1="902" y1="114" x2="942" y2="114" stroke="#475266" stroke-width="3" />
 
-              <div id="stage-f1" class="f-stage">
-                <span class="f-num">Filtro 1</span>
-                <div>
-                  <strong>Nombre + huella física <code>FILE_SHA256</code></strong>
-                  <p id="stage-f1-msg"></p>
-                </div>
-                <span id="stage-f1-badge" class="f-badge">OK</span>
-              </div>
+              <!-- Source -->
+              <g transform="translate(24, 54)">
+                <rect width="152" height="120" rx="8" fill="#1C222D" stroke="#3B4558" stroke-width="1.5" />
+                <text x="76" y="34" text-anchor="middle" class="fn-kicker">ORIGEN</text>
+                <text x="76" y="60" text-anchor="middle" class="fn-title">Envío CSV</text>
+                <text x="76" y="82" text-anchor="middle" class="fn-sub" id="fn-src-file">test-agy-2.csv</text>
+                <text x="76" y="102" text-anchor="middle" class="fn-mono" id="fn-src-meta">Formato CRLF</text>
+              </g>
 
-              <div id="stage-f2" class="f-stage">
-                <span class="f-num">Filtro 2</span>
-                <div>
-                  <strong>Huella lógica <code>CONTENT_HASH</code> (inmune a CRLF)</strong>
-                  <p id="stage-f2-msg"></p>
-                </div>
-                <span id="stage-f2-badge" class="f-badge">BLOQUEO</span>
-              </div>
-            </div>
+              <!-- Filter 0 -->
+              <g id="fg-0" class="funnel-gate" transform="translate(226, 44)">
+                <rect width="192" height="140" rx="8" fill="#1A202B" stroke="#475266" stroke-width="2" class="gate-box" />
+                <text x="16" y="28" class="fn-kicker">FILTRO 0 · METADATOS</text>
+                <text x="16" y="54" class="fn-title">11 columnas</text>
+                <text x="16" y="76" class="fn-sub">0 bytes leídos en S3</text>
+                <rect x="16" y="96" width="160" height="28" rx="4" fill="#14171D" class="gate-pill-bg" />
+                <text x="96" y="114" text-anchor="middle" class="fn-badge" id="fg-0-txt">PASO OK</text>
+              </g>
 
-            <div class="hash-compare">
-              <div class="hash-row">
-                <span><code>FILE_SHA256</code> registrado (base LF)</span>
-                <code id="hash-base-file" class="hash-val"></code>
-              </div>
-              <div class="hash-row">
-                <span><code>FILE_SHA256</code> candidato actual</span>
-                <code id="hash-cand-file" class="hash-val"></code>
-              </div>
-              <div class="hash-row">
-                <span><code>CONTENT_HASH</code> registrado (datos lógicos)</span>
-                <code id="hash-base-content" class="hash-val"></code>
-              </div>
-              <div class="hash-row">
-                <span><code>CONTENT_HASH</code> candidato actual</span>
-                <code id="hash-cand-content" class="hash-val"></code>
-              </div>
-            </div>
+              <!-- Filter 1 -->
+              <g id="fg-1" class="funnel-gate" transform="translate(468, 44)">
+                <rect width="192" height="140" rx="8" fill="#1A202B" stroke="#475266" stroke-width="2" class="gate-box" />
+                <text x="16" y="28" class="fn-kicker">FILTRO 1 · FÍSICO</text>
+                <text x="16" y="54" class="fn-title">FILE_SHA256</text>
+                <text x="16" y="76" class="fn-sub">Nombre y bytes exactos</text>
+                <rect x="16" y="96" width="160" height="28" rx="4" fill="#14171D" class="gate-pill-bg" />
+                <text x="96" y="114" text-anchor="middle" class="fn-badge" id="fg-1-txt">DISTINTO</text>
+              </g>
+
+              <!-- Filter 2 -->
+              <g id="fg-2" class="funnel-gate" transform="translate(710, 44)">
+                <rect width="192" height="140" rx="8" fill="#1A202B" stroke="#475266" stroke-width="2" class="gate-box" />
+                <text x="16" y="28" class="fn-kicker">FILTRO 2 · LÓGICO</text>
+                <text x="16" y="54" class="fn-title">CONTENT_HASH</text>
+                <text x="16" y="76" class="fn-sub">Solo los datos reales</text>
+                <rect x="16" y="96" width="160" height="28" rx="4" fill="#14171D" class="gate-pill-bg" />
+                <text x="96" y="114" text-anchor="middle" class="fn-badge" id="fg-2-txt">ATRAPADO</text>
+              </g>
+
+              <!-- Destination S3 -->
+              <g id="fg-s3" class="funnel-gate" transform="translate(942, 54)">
+                <rect width="114" height="120" rx="8" fill="#1C222D" stroke="#475266" stroke-width="2" class="gate-box" />
+                <text x="57" y="42" text-anchor="middle" class="fn-kicker">DESTINO</text>
+                <text x="57" y="68" text-anchor="middle" class="fn-title">Amazon S3</text>
+                <text x="57" y="96" text-anchor="middle" class="fn-badge" id="fg-s3-txt">PROTEGIDO</text>
+              </g>
+
+              <text x="540" y="216" text-anchor="middle" class="svg-datum" id="fn-caption"></text>
+            </svg>
           </div>
+
+          <!-- Visual Fingerprint Strip (compact, readable, zero raw noise) -->
+          <div id="funnel-explain" class="funnel-explain"></div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 6: INTERACTIVE SLIDER — CLASSICAL MCP VS CLOUDFLARE CODE MODE -->
+    <!-- CAPÍTULO 6: HORIZONTE CLOUDFLARE CODE MODE + SEMÁFORO DE CRITERIO   -->
     <!-- =================================================================== -->
-    <section id="code-mode" class="band band-paper">
+    <section id="horizonte" class="band band-paper">
       <div class="shell">
         <div class="section-head-row">
           <div class="section-head">
-            <span class="section-tag">Horizonte futuro · Simulador deslizante</span>
-            <h2>Mueve la barra: cuándo basta MCP clásico y cuándo necesitas Cloudflare Code Mode</h2>
-            <p class="section-intro">
-              Desliza el número de endpoints de tu empresa (desde 1 herramienta como <code>snowflake-labs-mcp</code> hasta un ecosistema completo de 2.500 endpoints) y compara cuánto espacio de memoria consume cada enfoque antes de tu primera pregunta.
-            </p>
+            <span class="section-tag">Mirando al futuro · Sin marearse</span>
+            <h2>Cuándo basta MCP clásico y cuándo necesitas Cloudflare Code Mode</h2>
           </div>
           <a class="deep-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#7-mirando-al-futuro-sin-marearse-qu%C3%A9-es-cloudflare-code-mode" target="_blank" rel="noopener">
-            Profundizar · Sec. 7 (Zero-Black-Box)
+            Leer analogía completa · Sec. 7
           </a>
         </div>
 
-        <div class="codemode-card">
-          <div class="slider-header">
-            <div>
-              <label class="slider-title" for="ep-slider">Endpoints / herramientas expuestas al agente</label>
-              <div class="slider-presets">
-                <button class="ep-preset" type="button" data-ep="1">1 · Snowflake hoy</button>
-                <button class="ep-preset" type="button" data-ep="40">40 · Odoo + M365</button>
-                <button class="ep-preset" type="button" data-ep="350">350 · ERP + CRM</button>
-                <button class="ep-preset" type="button" data-ep="2500">2.500 · API Corporativa</button>
-              </div>
-            </div>
-            <div class="ep-readout">
-              <strong id="ep-value" class="mono">2.500</strong>
-              <span>endpoints</span>
-            </div>
+        <div class="horizon-layout">
+          <div class="prose-col">
+            <p class="lead-para">
+              Imagina llegar a un restaurante donde el camarero te obliga a leer en voz alta <strong>todas las recetas del menú</strong> antes de poder decir «hola».
+            </p>
+            <p>
+              Si el restaurante tiene <strong>un solo plato estrella</strong> —como <code>snowflake-labs-mcp</code> con <code>run_snowflake_query</code>—, el menú ocupa media página y funciona de maravilla. Por eso MCP clásico es perfecto hoy para tu sandbox en Snowflake.
+            </p>
+            <p>
+              Pero cuando una empresa conecta a la vez Snowflake, AWS, SAP, Odoo, Salesforce y Microsoft 365 (<strong>2.500+ endpoints</strong>), el menú clásico supera los <strong>1,17 millones de tokens</strong> antes de tu primera pregunta. <strong>Cloudflare Code Mode</strong> sustituye ese libro gigante por solo <strong>dos herramientas fijas</strong> (~1.000 tokens): <code>search()</code> busca únicamente las 2 acciones que necesitas y <code>execute()</code> las corre dentro de una cocina aislada (<em>V8 Isolate</em>) devolviéndote solo el plato terminado.
+            </p>
           </div>
 
-          <input id="ep-slider" class="ep-slider" type="range" min="1" max="2500" value="2500" step="1" aria-label="Número de endpoints de API" />
+          <!-- Clean Visual Scale Graphic (4 presets, dramatic visual bar) -->
+          <div class="scale-plate">
+            <div class="scale-top">
+              <strong>Compara el tamaño del «menú» inicial</strong>
+              <div class="scale-presets" role="group" aria-label="Elegir escala de herramientas">
+                <button class="scale-btn" type="button" data-ep="1">1 · Snowflake</button>
+                <button class="scale-btn" type="button" data-ep="40">40 · Odoo + M365</button>
+                <button class="scale-btn" type="button" data-ep="350">350 · ERP + CRM</button>
+                <button class="scale-btn is-active" type="button" data-ep="2500">2.500 · API total</button>
+              </div>
+            </div>
 
-          <div class="cm-bars">
-            <div class="cm-bar-row">
-              <div class="cm-bar-meta">
-                <strong>MCP clásico (definiciones cargadas al inicio)</strong>
-                <span id="cm-classic-tokens" class="mono">~1.170.000 tokens</span>
+            <div class="scale-bars">
+              <div class="scale-row">
+                <div class="scale-meta">
+                  <span>MCP clásico (todas las herramientas al inicio)</span>
+                  <strong id="sc-classic" class="mono">~1.170.000 tokens</strong>
+                </div>
+                <div class="scale-track"><div id="sc-classic-bar" class="scale-fill is-danger" style="width: 100%;"></div></div>
               </div>
-              <div class="cm-track">
-                <div id="cm-classic-fill" class="cm-fill is-danger" style="width: 100%;"></div>
+
+              <div class="scale-row">
+                <div class="scale-meta">
+                  <span>Cloudflare Code Mode (<code>search()</code> + <code>execute()</code>)</span>
+                  <strong class="mono">~1.000 tokens fijos</strong>
+                </div>
+                <div class="scale-track"><div id="sc-code-bar" class="scale-fill is-pass" style="width: 2%;"></div></div>
               </div>
             </div>
 
-            <div class="cm-bar-row">
-              <div class="cm-bar-meta">
-                <strong>Cloudflare Code Mode (<code>search()</code> + <code>execute()</code> en V8 isolate)</strong>
-                <span id="cm-code-tokens" class="mono">~1.000 tokens fijos</span>
+            <div class="scale-footer">
+              <div class="scale-kpi">
+                <span>Ahorro de contexto</span>
+                <strong id="sc-save" class="mono">99,9 % menos</strong>
               </div>
-              <div class="cm-track">
-                <div id="cm-code-fill" class="cm-fill is-pass" style="width: 2%;"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cm-metrics-row">
-            <div class="cm-metric">
-              <span>Ahorro de tokens de esquema</span>
-              <strong id="cm-savings" class="mono">99,9 %</strong>
-            </div>
-            <div class="cm-metric">
-              <span>Analogía del menú</span>
-              <strong id="cm-analogy">Libro denso de ~2.500 páginas</strong>
-            </div>
-            <div class="cm-metric cm-rec">
-              <span>Recomendación práctica</span>
-              <strong id="cm-recommendation">Adoptar Cloudflare Code Mode para federar APIs</strong>
+              <p id="sc-verdict" class="scale-verdict"></p>
             </div>
           </div>
         </div>
@@ -698,49 +741,75 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 7: CRITERION FILTER + FIRST-AID & GLOSSARY LIVE SEARCH       -->
+    <!-- CIERRE: SEMÁFORO DE CRITERIO (100% LEGIBLE SIN CLICS) + PUERTAS     -->
     <!-- =================================================================== -->
     <section id="criterio" class="band band-paper-alt">
       <div class="shell">
         <div class="section-head-row">
           <div class="section-head">
-            <span class="section-tag">Criterio, primeros auxilios y glosario</span>
-            <h2>Dónde poner tu atención (y buscador rápido de dudas reales)</h2>
-            <p class="section-intro">
-              Filtra lo innegociable frente a lo delegable y busca al instante cualquier error técnico o término del glosario en español claro.
-            </p>
+            <span class="section-tag">Regla de oro · Qué retener de toda esta guía</span>
+            <h2>Dónde poner tu atención (y qué puedes delegar sin culpa)</h2>
           </div>
           <a class="deep-link" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#3-criterio-pr%C3%A1ctico-qu%C3%A9-s%C3%AD-importa-much%C3%ADsimo-y-qu%C3%A9-no-importa-tanto" target="_blank" rel="noopener">
-            Profundizar · Sec. 3 (Zero-Black-Box)
+            Tabla completa · Sec. 3
           </a>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filtrar reglas de criterio">
-          <button class="filter-chip is-active" type="button" data-filter="all">Todas (9)</button>
-          <button class="filter-chip" type="button" data-filter="critical">Innegociable</button>
-          <button class="filter-chip" type="button" data-filter="ops">Conviene saber</button>
-          <button class="filter-chip" type="button" data-filter="delegate">Lo resuelve el toolkit</button>
+        <!-- 3 Visible Scannable Columns — Zero Hidden Filter Tabs! -->
+        <div class="traffic-grid">
+          <article class="traffic-col is-red">
+            <span class="traffic-pill">Innegociable</span>
+            <h3>Nunca lo rompas</h3>
+            <ul>
+              <li><strong>Jamás subas <code>rsa_key.p8</code></strong> a GitHub ni a chats; vive solo en tu PC.</li>
+              <li><strong>Passphrase solo en RAM:</strong> nunca la guardes en <code>mcp_config.json</code>.</li>
+              <li><strong>Solo lectura por defecto:</strong> mantén <code>readonly.yaml</code> y el rol RBAC acotado.</li>
+            </ul>
+          </article>
+
+          <article class="traffic-col is-amber">
+            <span class="traffic-pill">Conviene saber</span>
+            <h3>Te ahorra horas</h3>
+            <ul>
+              <li><strong>Usuario en MAYÚSCULAS:</strong> crea <code>AGY_MCP_USER</code> sin comillas (evita <code>JWT 250001</code>).</li>
+              <li><strong>Misma consola PowerShell:</strong> <code>agy</code> hereda la RAM solo si nace de esa ventana.</li>
+              <li><strong>Reinicia tras editar YAML:</strong> el servidor lee el reglamento al arrancar.</li>
+            </ul>
+          </article>
+
+          <article class="traffic-col is-green">
+            <span class="traffic-pill">Delega al toolkit</span>
+            <h3>No necesitas memorizarlo</h3>
+            <ul>
+              <li><strong>Matemática RSA / PKCS#8:</strong> <code>make_keys.py</code> cifra las llaves por ti.</li>
+              <li><strong>Instalar OpenSSL:</strong> Python + <code>cryptography</code> lo resuelven sin extras.</li>
+              <li><strong>Sobres JSON-RPC 2.0:</strong> <code>agy</code> y MCP conversan solos bajo el capó.</li>
+            </ul>
+          </article>
         </div>
 
-        <div id="criterion-grid" class="criterion-grid"></div>
+        <!-- Doorway Cards to Go Deeper on GitHub -->
+        <div class="doorways-block">
+          <h3 class="doorways-title">¿Quieres profundizar o replicarlo en tu ordenador?</h3>
+          <div class="doorways-grid">
+            <a class="door-card is-accent" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md" target="_blank" rel="noopener">
+              <span class="door-tag">Guía completa (ES)</span>
+              <strong>Documentación Zero-Black-Box</strong>
+              <p>Todos los comandos paso a paso (Sec. 4), primeros auxilios de 6 errores reales (Sec. 6) y glosario bilingüe completo (Sec. 8).</p>
+            </a>
 
-        <!-- Instant First-Aid & Bilingual Glossary Search -->
-        <div class="lookup-plate">
-          <div class="lookup-head">
-            <div>
-              <h3>Buscador instantáneo: errores reales y glosario Negocio ↔ Tecnología</h3>
-              <p>Escribe un código de error o sigla (ej. <code>250001</code>, <code>Unknown</code>, <code>RAM</code>, <code>RBAC</code>, <code>JWT</code>, <code>404</code>).</p>
-            </div>
-            <div class="lookup-links">
-              <a class="inline-deep-link is-yellow" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#6-gu%C3%ADa-de-primeros-auxilios-errores-reales-traducidos-a-lenguaje-humano" target="_blank" rel="noopener">Primeros auxilios (Sec. 6)</a>
-              <a class="inline-deep-link is-yellow" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#8-glosario-biling%C3%BCe-negocio--tecnolog%C3%ADa" target="_blank" rel="noopener">Glosario completo (Sec. 8)</a>
-            </div>
+            <a class="door-card" href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/scientific-research-paper.md" target="_blank" rel="noopener">
+              <span class="door-tag">Investigación (EN)</span>
+              <strong>Paper · Scientific Research</strong>
+              <p>Marco teórico MCP, RFCs criptográficos (PKCS#8, PBES2, JWT), análisis empírico y 13 referencias primarias.</p>
+            </a>
+
+            <a class="door-card" href="https://github.com/seb-glz22/mcp-snowflake" target="_blank" rel="noopener">
+              <span class="door-tag">Negocio y código</span>
+              <strong>Resumen Ejecutivo · Repositorio</strong>
+              <p>Tesis de <em>Governed Vibe Coding</em>, casos multi-ERP/CRM (AWS, Odoo, M365) y toolkit sanitizado listo para clonar.</p>
+            </a>
           </div>
-
-          <label class="sr-only" for="lookup-input">Buscar error o término del glosario</label>
-          <input id="lookup-input" class="lookup-input" type="search" placeholder="Filtrar errores y términos... (ej. JWT, RAM, sqlglot, Unknown, SHA-256, Code Mode)" />
-
-          <div id="lookup-results" class="lookup-grid"></div>
         </div>
       </div>
     </section>
@@ -749,13 +818,13 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div>
-        <strong>Puente MCP · Guía Interactiva Zero-Black-Box</strong>
-        <p>Síntesis web interactiva de la Documentación Zero-Black-Box · 100 % estática para GitHub Pages, enlazada al repositorio completo.</p>
+        <strong>Puente MCP · Guía Visual Zero-Black-Box (v2)</strong>
+        <p>Síntesis visual y pedagógica 100 % estática en GitHub Pages · Diseñada para leer, visualizar y comprender sin cajas negras.</p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/seb-glz22/mcp-snowflake" target="_blank" rel="noopener">Resumen Ejecutivo (README)</a>
-        <a href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/scientific-research-paper.md" target="_blank" rel="noopener">Paper (EN) · Scientific Research</a>
-        <a href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md" target="_blank" rel="noopener">Documentación Zero-Black-Box (ES)</a>
+        <a href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#6-gu%C3%ADa-de-primeros-auxilios-errores-reales-traducidos-a-lenguaje-humano" target="_blank" rel="noopener">Primeros auxilios</a>
+        <a href="https://github.com/seb-glz22/mcp-snowflake/blob/main/papers/documentacion-zero-black-box.md#8-glosario-biling%C3%BCe-negocio--tecnolog%C3%ADa" target="_blank" rel="noopener">Glosario</a>
+        <a href="./v1/" title="Abrir la primera versión del laboratorio interactivo archivada en GitHub">Archivo histórico (v1)</a>
       </div>
     </div>
   </footer>
