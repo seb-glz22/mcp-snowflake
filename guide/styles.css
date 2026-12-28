@@ -90,8 +90,12 @@ section[id], div[id="puente"] { scroll-margin-top: 78px; }
   gap: 12px;
   min-height: 64px;
 }
-.header-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .who-made-btn {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   padding: 4px 8px;
@@ -1023,7 +1027,10 @@ section[id], div[id="puente"] { scroll-margin-top: 78px; }
 .footer-links a:hover { text-decoration: underline; }
 
 /* ---- Responsive ---- */
-@media (max-width: 1120px) {
+@media (max-width: 1380px) {
+  .header-inner { padding-left: 136px; }
+}
+@media (max-width: 1220px) {
   .main-nav { display: none; }
 }
 @media (max-width: 920px) {
@@ -1037,9 +1044,9 @@ section[id], div[id="puente"] { scroll-margin-top: 78px; }
   .shell { padding: 0 12px; }
   .band { padding: 52px 0; }
   .hide-sm { display: none; }
-  .header-inner { gap: 6px; }
-  .header-left { gap: 6px; }
-  .who-made-btn { font-size: 0.58rem; padding: 3px 6px; }
+  .site-header { display: flex; align-items: center; padding: 0 10px; gap: 6px; }
+  .header-inner { flex: 1; min-width: 0; margin: 0; padding: 0; gap: 6px; }
+  .who-made-btn { position: static; transform: none; flex-shrink: 0; font-size: 0.58rem; padding: 3px 6px; }
   .brand { gap: 5px; }
   .brand-mark { width: 22px; height: 18px; }
   .brand-text strong { font-size: 0.82rem; }
